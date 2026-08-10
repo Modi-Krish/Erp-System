@@ -64,8 +64,9 @@ The live database comes seeded with demo accounts for each role. You can log in 
 
 ---
 
-## 🐳 Running Locally (Docker Recommended)
+## ⚙️ Setup & Deployment Instructions
 
+### Option 1: Docker Deployment (Recommended)
 You can spin up the Frontend, Backend, and PostgreSQL database instantly using Docker Compose.
 
 ```bash
@@ -79,6 +80,31 @@ docker-compose up -d --build
 - **Frontend:** `http://localhost:5173`
 - **Backend API:** `http://localhost:5000`
 *(Note: The docker-compose backend container automatically runs migrations and seeders on startup).*
+
+### Option 2: Local Manual Setup (For Development)
+
+**1. Database**
+Ensure PostgreSQL is running locally or create a free database on Supabase/Neon.
+
+**2. Backend Setup**
+```bash
+cd backend
+# Create a .env file with your DATABASE_URL and JWT_SECRET
+npm install
+npm run migrate
+npm run seed
+npm run dev
+```
+*(The backend will start on port 5000).*
+
+**3. Frontend Setup**
+```bash
+cd frontend
+# Create a .env file with VITE_API_URL=http://localhost:5000/api
+npm install
+npm run dev
+```
+*(The frontend will start on port 5173).*
 
 ---
 
