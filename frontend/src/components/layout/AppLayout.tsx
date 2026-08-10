@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Navbar } from './Navbar';
+import { BottomNav } from './BottomNav';
 
 export const AppLayout: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -16,10 +17,13 @@ export const AppLayout: React.FC = () => {
 
       <div className="flex-1 flex flex-col min-w-0 md:pl-64 z-10">
         <Navbar onMenuClick={() => setSidebarOpen(true)} />
-        <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto animate-fadeIn">
+        <main className="flex-1 p-4 sm:p-6 md:p-8 pb-28 max-w-7xl w-full mx-auto animate-fadeIn">
           <Outlet />
         </main>
       </div>
+
+      {/* Floating Material You Pill Navigation Dock */}
+      <BottomNav />
     </div>
   );
 };
