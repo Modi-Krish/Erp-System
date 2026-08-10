@@ -6,8 +6,9 @@ import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { Modal } from '../components/common/Modal';
 import { Pagination } from '../components/common/Pagination';
+import { Link } from 'react-router-dom';
 import { Toast } from '../components/common/Toast';
-import { Plus, Search, Calendar, Phone, Mail, Building2, Edit2 } from 'lucide-react';
+import { Plus, Search, Calendar, Phone, Mail, Building2, Edit2, Eye } from 'lucide-react';
 
 export const Customers: React.FC = () => {
   const { hasRole } = useAuth();
@@ -260,14 +261,21 @@ export const Customers: React.FC = () => {
                     </td>
 
                     {canEdit && (
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-6 py-4 text-right space-x-2">
                         <button
                           onClick={() => handleOpenModal(c)}
-                          className="p-2 rounded-full bg-[#E8DEF8] text-[#1D192B] hover:bg-[#6750A4]/20 active:scale-95 transition-all"
+                          className="p-2 rounded-full bg-[#E8DEF8] text-[#1D192B] hover:bg-[#6750A4]/20 active:scale-95 transition-all inline-block"
                           title="Edit Customer"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
+                        <Link
+                          to={`/customers/${c.id}`}
+                          className="p-2 rounded-full bg-[#E8DEF8] text-[#1D192B] hover:bg-[#6750A4]/20 active:scale-95 transition-all inline-block"
+                          title="View Profile"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                        </Link>
                       </td>
                     )}
                   </tr>

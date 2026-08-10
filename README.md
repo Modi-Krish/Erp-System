@@ -7,7 +7,8 @@
 ## 🌟 Features
 
 ### 1. 🔐 Authentication & Role-Based Access Control
-- JWT-based authentication with 24-hour expiration.
+- JWT-based authentication (Bearer tokens in LocalStorage).
+- Rate Limiting implemented on auth endpoints to prevent brute-force attacks.
 - Four distinct business roles:
   - **Admin:** Full access to all modules, system users, and operational controls.
   - **Sales:** Customer CRM management, creating & confirming sales challans.
@@ -15,36 +16,34 @@
   - **Accounts:** Access to sales challans and accounting information.
 
 ### 2. 📊 Operations Dashboard
-- Real-time KPI summary cards (Total Customers, Active Clients, Products in Catalog, Total Units in Stock, Low Stock Alerts, Draft & Confirmed Challans).
-- Low Stock Warning Banner when products fall below minimum stock thresholds.
+- Real-time KPI summary cards.
+- Low Stock Warning Banner.
 - Feeds for Recent Sales Challans and Recent Stock Movements.
 
 ### 3. 👥 Customer CRM Module
-- Customer information tracking (Name, Mobile, Email, Business Name, optional GST, Address, Type, Status, Follow-up date, Notes).
-- Customer Types: `Wholesale`, `Retail`, `Distributor`.
-- Customer Statuses: `Lead`, `Active`, `Inactive`.
-- Real-time search across name, business name, mobile, and email.
+- Comprehensive Customer Profiles (Name, Mobile, Email, Business Name, GST, Address, Type, Status, Follow-up date).
+- **Dedicated Customer Detail Page** with history of Sales Challans and editable CRM Notes.
+- Search optimized using PostgreSQL `pg_trgm` GIN Indexes.
 
 ### 4. 📦 Product & Inventory Module
-- Product catalog management (Product Name, SKU code, Category, Unit Price, Current Stock, Minimum Stock Alert, Warehouse Location).
-- Automatic low-stock highlighting and filter alerts.
+- Product catalog management (Product Name, SKU code, Category, Unit Price, Current Stock, Minimum Stock Alert).
 - Stock Movement Log tracking `Product`, `Quantity Changed`, `Movement Type (IN/OUT)`, `Reason`, `Created By User`, and `Timestamp`.
 
 ### 5. 📜 Sales Challan Workflow & Product Snapshots
 - Auto-generated daily sequential challan numbers (`CH-YYYYMMDD-XXXX`).
-- Multi-product row selection with running quantity calculations.
 - **Draft Status:** Saved without modifying inventory. Can be edited.
 - **Confirmed Status:** Executes a single PostgreSQL database transaction with `SELECT FOR UPDATE` row locks.
   - Validates `current_stock >= requested_quantity`.
-  - **Insufficient Stock:** Returns a clean `400 INSUFFICIENT_STOCK` API error and rolls back the entire transaction.
+  - **Insufficient Stock:** Returns a clean `400 INSUFFICIENT_STOCK` API error and rolls back the transaction.
   - **Success:** Deducts inventory and logs an explicit `OUT` stock movement.
-- **Product Snapshot Data:** Challans freeze product details (`product_name_snapshot`, `sku_snapshot`, `unit_price_snapshot`) at creation time so historical challan data remains accurate even if product catalog prices change later.
+- **Cancelled Status:** Restores stock seamlessly if the challan was previously confirmed, automatically creating an `IN` stock movement reason "Challan Cancelled".
+- **Export PDF:** Click `Print` on any challan to generate a clean, print-friendly Sales Invoice that natively hooks into the browser's PDF saving engine.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS v4, Lucide React Icons, React Router v7, Axios.
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS v4, Lucide React Icons, React Router v7.
 - **Backend:** Node.js, Express.js, TypeScript, JWT (`jsonwebtoken`), `bcryptjs`, `pg` (node-postgres), Zod validation.
 - **Database:** PostgreSQL (Hosted on Neon / Supabase).
 - **Architecture:** Layered Architecture (`Routes` → `Controllers` → `Services` → `Database Pool`).
@@ -55,113 +54,95 @@
 
 The database comes seeded with demo accounts for each role (Password for all: `<role>123`):
 
-| Role | Email | Password | Allowed Access |
-|------|-------|----------|----------------|
-| **Admin** | `admin@erp.com` | `admin123` | Full access to all modules |
-| **Sales** | `sales@erp.com` | `sales123` | Dashboard, Customers (CRUD), Challans (CRUD), Products (View) |
-| **Warehouse** | `warehouse@erp.com` | `warehouse123` | Dashboard, Products (CRUD), Inventory (CRUD), Customers (View) |
-| **Accounts** | `accounts@erp.com` | `accounts123` | Dashboard, Customers (View), Challans (View), Products (View) |
+| Role | Email | Password |
+|------|-------|----------|
+| **Admin** | `admin@erp.com` | `admin123` |
+| **Sales** | `sales@erp.com` | `sales123` |
+| **Warehouse** | `warehouse@erp.com` | `warehouse123` |
+| **Accounts** | `accounts@erp.com` | `accounts123` |
 
 ---
 
-## 💻 Local Development Setup
+## 🐳 Docker Setup (Recommended)
 
-### Prerequisites
-- **Node.js:** `v18.x` or higher
-- **npm:** `v9.x` or higher
-- **PostgreSQL Database:** Local instance or cloud database (Neon.tech / Supabase)
+You can spin up the Frontend, Backend, and PostgreSQL database instantly using Docker Compose.
 
-### 1. Clone & Environment Configuration
+```bash
+# Start all services
+docker-compose up -d --build
+```
+- **Frontend** will be available at: `http://localhost:5173`
+- **Backend API** will be available at: `http://localhost:5000`
+- **Database** will be exposed on port `5432`
+*(Note: The docker-compose backend container automatically runs migrations and seeders on startup).*
+
+---
+
+## 💻 Local Development Setup (Manual)
+
+### 1. Environment Configuration
 
 Create a `.env` file inside the `backend/` directory:
-
 ```env
 NODE_ENV=development
 PORT=5000
-DATABASE_URL=postgresql://user:password@ep-host.neon.tech/neondb?sslmode=require
-JWT_SECRET=super-secret-key-change-in-production-min-32-chars
+DATABASE_URL=postgresql://user:password@localhost:5432/minierp
+JWT_SECRET=super-secret-key-change-in-production
 CORS_ORIGIN=http://localhost:5173
 ```
 
 Create a `.env` file inside the `frontend/` directory:
-
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
 ### 2. Backend Setup & Database Migration
-
 ```bash
 cd backend
 npm install
-
-# Run database migrations
-npm run migrate
-
-# Seed initial admin, sales, warehouse & accounts test accounts
-npm run seed
-
-# Start backend server in development mode
-npm run dev
+npm run migrate # Run schema migrations (includes pg_trgm optimizations)
+npm run seed    # Seed demo users
+npm run dev     # Start server (Uses tsx instead of ts-node-dev for stability)
 ```
 
-The backend server will run on `http://localhost:5000`.
-
 ### 3. Frontend Setup
-
 ```bash
 cd frontend
 npm install
-
-# Start Vite development server
 npm run dev
 ```
-
-The frontend portal will open at `http://localhost:5173`.
 
 ---
 
 ## 🚀 Deployment Instructions
 
-### 1. Database Deployment (Neon / Supabase)
-1. Create a PostgreSQL database on [Neon.tech](https://neon.tech) or [Supabase](https://supabase.com).
-2. Copy the Connection String URI.
-3. Run `npm run migrate` and `npm run seed` against the production URI.
+### 1. AWS / Cloud Hosting Option (Docker)
+The easiest way to deploy to AWS is using an EC2 instance with Docker installed. Clone the repo and run `docker-compose up -d`.
 
-### 2. Backend Deployment (Render / Railway)
-1. Create a new Web Service on [Render](https://render.com).
-2. Connect your GitHub repository and set Root Directory to `backend`.
-3. Set Build Command: `npm install && npm run build`
-4. Set Start Command: `npm start`
-5. Configure Environment Variables (`DATABASE_URL`, `JWT_SECRET`, `NODE_ENV=production`, `CORS_ORIGIN=https://your-frontend.vercel.app`).
+### 2. Free Tier Deployment Option (Render + Vercel)
+**Backend (Render.com):**
+- Create Web Service pointing to `/backend`.
+- Build Command: `npm install && npm run build`
+- Start Command: `npm run migrate && npm run seed && npm start`
+- Env Vars: `DATABASE_URL` (Supabase/Neon), `JWT_SECRET`, `NODE_ENV=production`.
 
-### 3. Frontend Deployment (Vercel / Netlify)
-1. Create a new Project on [Vercel](https://vercel.com).
-2. Set Root Directory to `frontend`.
-3. Set Build Command: `npm run build`
-4. Set Output Directory: `dist`
-5. Add Environment Variable: `VITE_API_URL=https://your-backend.onrender.com/api`.
+**Frontend (Vercel.com):**
+- Create Project pointing to `/frontend`.
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Env Vars: `VITE_API_URL=https://your-render-backend-url.onrender.com/api`
 
 ---
 
 ## 📄 Postman Collection
 
-A complete Postman collection covering all API endpoints is included in:
-`postman/mini-erp.postman_collection.json`
-
-Imports endpoints for:
-- `POST /api/auth/login`
-- `GET /api/auth/me`
-- `GET /api/customers`, `POST /api/customers`, `PUT /api/customers/:id`
-- `GET /api/products`, `POST /api/products`, `PUT /api/products/:id`
-- `GET /api/inventory/movements`, `POST /api/inventory/movements`
-- `GET /api/challans`, `POST /api/challans`, `POST /api/challans/:id/confirm`
-- `GET /api/dashboard/stats`
+A complete Postman collection is located in the root directory: `postman_collection.json`. 
+You can import this into Postman to test the auth flows, CRM creation, inventory tracking, and transactional challan validations.
 
 ---
 
 ## 📌 Assumptions & Known Limitations
 
-1. **Challan Cancellation:** Cancelling a confirmed challan marks its status as `CANCELLED` for audit trail purposes; it does not reverse inventory automatically (physical goods are assumed to remain shipped unless manually restocked).
-2. **Product Price Snapshots:** Product price and SKU are frozen at challan creation time in `challan_items`. Editing a draft re-snapshots current catalog prices.
-3. **Currency:** All monetary values are processed in INR (₹).
+1. **JWT Storage:** For simplicity and ease of testing via Postman, JWTs are stored in LocalStorage as Bearer tokens. In a strict enterprise scenario, HttpOnly cookies would be preferred.
+2. **Product S3 Image Mocking:** S3 Image Uploads were skipped in favor of building a robust print-friendly PDF invoice engine.
+3. **Currency:** All monetary values are processed assuming a standard currency (e.g. USD).

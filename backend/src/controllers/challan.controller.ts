@@ -81,7 +81,7 @@ export async function confirmChallan(req: Request, res: Response): Promise<void>
  * POST /api/challans/:id/cancel
  */
 export async function cancelChallan(req: Request, res: Response): Promise<void> {
-  const challan = await challanService.cancelChallan(getIdParam(req));
+  const challan = await challanService.cancelChallan(getIdParam(req), req.user!.id);
 
   res.json({
     success: true,

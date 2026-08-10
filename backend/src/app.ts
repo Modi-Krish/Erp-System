@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import rateLimit from 'express-rate-limit';
 import { env } from './config/environment';
 
 import authRoutes from './routes/auth.routes';
@@ -13,6 +14,13 @@ import dashboardRoutes from './routes/dashboard.routes';
 import { errorMiddleware } from './middleware/error.middleware';
 
 const app = express();
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  limit: 100, // Limit each IP to 100 requests per `window` (here, per 15 minutes)
+  standardHeaders: 'draft-7', // draft-6: `RateLimit-*` headers; draft-7: combined `RateLimit` header
+  legacyHeaders: false, // Disable the `X-RateLimit-*` headers
+});
 
 // 1. Security headers
 app.use(helmet());
@@ -47,7 +55,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 // 6. API Routes
-app.use('/api/auth', authRoutes);
+app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api', authRoutes); // for /api/users
 app.use('/api/customers', customerRoutes);
 app.use('/api/products', productRoutes);

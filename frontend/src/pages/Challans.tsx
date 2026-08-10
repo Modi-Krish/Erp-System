@@ -7,7 +7,8 @@ import { Button } from '../components/common/Button';
 import { Modal } from '../components/common/Modal';
 import { Pagination } from '../components/common/Pagination';
 import { Toast } from '../components/common/Toast';
-import { Plus, Search, FileText, CheckCircle2, Trash2, Eye, ShoppingCart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Plus, Search, Eye, Trash2, Save, X, FileText, CheckCircle2, XCircle, ShoppingCart } from 'lucide-react';
 
 interface ChallanItemInput {
   product_id: string;
@@ -282,7 +283,7 @@ export const Challans: React.FC = () => {
                       {new Date(c.created_at).toLocaleDateString()}
                     </td>
 
-                    <td className="px-6 py-4 text-right">
+                    <td className="px-6 py-4 text-right space-x-2">
                       <button
                         onClick={() => handleViewDetail(c.id)}
                         className="p-2 rounded-full bg-[#E8DEF8] text-[#1D192B] hover:bg-[#6750A4]/20 active:scale-95 transition-all inline-flex items-center space-x-1"
@@ -291,6 +292,14 @@ export const Challans: React.FC = () => {
                         <Eye className="w-3.5 h-3.5" />
                         <span className="font-bold text-[11px]">View</span>
                       </button>
+                      <Link
+                        to={`/challans/${c.id}/print`}
+                        target="_blank"
+                        className="p-2 rounded-full bg-[#E8DEF8] text-[#1D192B] hover:bg-[#6750A4]/20 active:scale-95 transition-all inline-flex items-center space-x-1"
+                        title="Print Invoice"
+                      >
+                        <span className="font-bold text-[11px]">Print</span>
+                      </Link>
                     </td>
                   </tr>
                 ))

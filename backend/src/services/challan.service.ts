@@ -342,20 +342,54 @@ export async function confirmChallan(id: string, userId: string): Promise<Challa
 }
 
 /**
- * CANCEL Challan (Soft cancel marker)
+ * CANCEL Challan
+ * If the challan is CONFIRMED, this refunds the stock and logs IN movements.
  */
-export async function cancelChallan(id: string): Promise<Challan> {
-  const result = await query(
-    `UPDATE challans 
-     SET status = 'CANCELLED', updated_at = NOW() 
-     WHERE id = $1 AND status != 'CANCELLED'
-     RETURNING id`,
-    [id]
-  );
+export async function cancelChallan(id: string, userId: string): Promise<Challan> {
+  return withTransaction(async (client) => {
+    // 1. Check current status
+    const challanRes = await client.query('SELECT * FROM challans WHERE id = $1 FOR UPDATE', [id]);
+    if (challanRes.rows.length === 0) {
+      throw new NotFoundError('Challan not found');
+    }
 
-  if (result.rows.length === 0) {
-    throw new NotFoundError('Challan not found or already cancelled');
-  }
+    const challan = challanRes.rows[0];
+    if (challan.status === 'CANCELLED') {
+      throw new ValidationError('Challan is already cancelled');
+    }
 
-  return findById(id);
+    // 2. If it was CONFIRMED, refund stock
+    if (challan.status === 'CONFIRMED') {
+      const itemsRes = await client.query('SELECT * FROM challan_items WHERE challan_id = $1', [id]);
+      const items = itemsRes.rows;
+
+      for (const item of items) {
+        // Increment stock
+        await client.query(
+          'UPDATE products SET current_stock = current_stock + $1, updated_at = NOW() WHERE id = $2',
+          [item.quantity, item.product_id]
+        );
+
+        // Record Stock Movement IN
+        await client.query(
+          `INSERT INTO stock_movements (product_id, quantity, movement_type, reason, created_by)
+           VALUES ($1, $2, 'IN', $3, $4)`,
+          [
+            item.product_id,
+            item.quantity,
+            `Sales Challan #${challan.challan_number} Cancellation`,
+            userId,
+          ]
+        );
+      }
+    }
+
+    // 3. Update status to CANCELLED
+    await client.query(
+      "UPDATE challans SET status = 'CANCELLED', updated_at = NOW() WHERE id = $1",
+      [id]
+    );
+
+    return findById(id);
+  });
 }

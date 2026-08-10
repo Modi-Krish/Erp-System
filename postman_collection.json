@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Mini ERP + CRM API",
+    "description": "API collection for Mini ERP + CRM",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Content-Type","value":"application/json"}],
+            "body": {"mode":"raw","raw":"{\n  \"email\": \"admin@erp.com\",\n  \"password\": \"admin123\"\n}"},
+            "url": {"raw":"{{base_url}}/auth/login","host":["{{base_url}}"],"path":["auth","login"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get Customers",
+          "request": {
+            "method": "GET",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url": {"raw":"{{base_url}}/customers","host":["{{base_url}}"],"path":["customers"]}
+          }
+        },
+        {
+          "name": "Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],
+            "body": {"mode":"raw","raw":"{\n  \"name\": \"John Doe\",\n  \"mobile\": \"1234567890\",\n  \"email\": \"john@example.com\",\n  \"business_name\": \"Doe Enterprises\",\n  \"customer_type\": \"RETAIL\",\n  \"address\": \"123 Main St\",\n  \"status\": \"ACTIVE\"\n}"},
+            "url": {"raw":"{{base_url}}/customers","host":["{{base_url}}"],"path":["customers"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get Products",
+          "request": {
+            "method": "GET",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url": {"raw":"{{base_url}}/products","host":["{{base_url}}"],"path":["products"]}
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],
+            "body": {"mode":"raw","raw":"{\n  \"name\": \"Steel Pipe\",\n  \"sku\": \"PIPE-001\",\n  \"category\": \"Plumbing\",\n  \"unit_price\": 150.50,\n  \"current_stock\": 100,\n  \"minimum_stock\": 20,\n  \"warehouse_location\": \"Zone A\"\n}"},
+            "url": {"raw":"{{base_url}}/products","host":["{{base_url}}"],"path":["products"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Challans",
+      "item": [
+        {
+          "name": "Get Challans",
+          "request": {
+            "method": "GET",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url": {"raw":"{{base_url}}/challans","host":["{{base_url}}"],"path":["challans"]}
+          }
+        },
+        {
+          "name": "Create Challan",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],
+            "body": {"mode":"raw","raw":"{\n  \"customer_id\": \"{{customer_id}}\",\n  \"items\": [\n    {\n      \"product_id\": \"{{product_id}}\",\n      \"quantity\": 5\n    }\n  ]\n}"},
+            "url": {"raw":"{{base_url}}/challans","host":["{{base_url}}"],"path":["challans"]}
+          }
+        },
+        {
+          "name": "Confirm Challan",
+          "request": {
+            "method": "POST",
+            "header": [{"key":"Authorization","value":"Bearer {{token}}"}],
+            "url": {"raw":"{{base_url}}/challans/{{challan_id}}/confirm","host":["{{base_url}}"],"path":["challans","{{challan_id}}","confirm"]}
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:5000/api", "type": "string"},
+    {"key": "token", "value": "your_jwt_token_here", "type": "string"}
+  ]
+}
