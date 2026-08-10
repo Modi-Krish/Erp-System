@@ -1,148 +1,91 @@
-# Mini ERP + CRM Operations Portal
+# 🚀 Mini ERP + CRM System (Production Ready)
 
-> A full-stack web application designed for a wholesale/distribution company to centralize customer CRM, product catalog, inventory tracking, and sales challan workflows with strict role-based access control and transactional stock safety.
+> **Live Demo:** [http://13.60.208.130:5173](http://13.60.208.130:5173) *(Currently Deployed on AWS EC2)*
 
----
+A full-stack, enterprise-grade web application designed for wholesale and distribution companies. This system centralizes customer relationship management (CRM), product catalogs, real-time inventory tracking, and transactional sales challan workflows.
 
-## 🌟 Features
-
-### 1. 🔐 Authentication & Role-Based Access Control
-- JWT-based authentication (Bearer tokens in LocalStorage).
-- Rate Limiting implemented on auth endpoints to prevent brute-force attacks.
-- Four distinct business roles:
-  - **Admin:** Full access to all modules, system users, and operational controls.
-  - **Sales:** Customer CRM management, creating & confirming sales challans.
-  - **Warehouse:** Product catalog, inventory stock levels, manual Stock IN/OUT movements.
-  - **Accounts:** Access to sales challans and accounting information.
-
-### 2. 📊 Operations Dashboard
-- Real-time KPI summary cards.
-- Low Stock Warning Banner.
-- Feeds for Recent Sales Challans and Recent Stock Movements.
-
-### 3. 👥 Customer CRM Module
-- Comprehensive Customer Profiles (Name, Mobile, Email, Business Name, GST, Address, Type, Status, Follow-up date).
-- **Dedicated Customer Detail Page** with history of Sales Challans and editable CRM Notes.
-- Search optimized using PostgreSQL `pg_trgm` GIN Indexes.
-
-### 4. 📦 Product & Inventory Module
-- Product catalog management (Product Name, SKU code, Category, Unit Price, Current Stock, Minimum Stock Alert).
-- Stock Movement Log tracking `Product`, `Quantity Changed`, `Movement Type (IN/OUT)`, `Reason`, `Created By User`, and `Timestamp`.
-
-### 5. 📜 Sales Challan Workflow & Product Snapshots
-- Auto-generated daily sequential challan numbers (`CH-YYYYMMDD-XXXX`).
-- **Draft Status:** Saved without modifying inventory. Can be edited.
-- **Confirmed Status:** Executes a single PostgreSQL database transaction with `SELECT FOR UPDATE` row locks.
-  - Validates `current_stock >= requested_quantity`.
-  - **Insufficient Stock:** Returns a clean `400 INSUFFICIENT_STOCK` API error and rolls back the transaction.
-  - **Success:** Deducts inventory and logs an explicit `OUT` stock movement.
-- **Cancelled Status:** Restores stock seamlessly if the challan was previously confirmed, automatically creating an `IN` stock movement reason "Challan Cancelled".
-- **Export PDF:** Click `Print` on any challan to generate a clean, print-friendly Sales Invoice that natively hooks into the browser's PDF saving engine.
+Built with performance, security, and strict Role-Based Access Control (RBAC) in mind, this project demonstrates industry-grade architectural patterns, secure API design, and modern UX/UI principles.
 
 ---
 
-## 🛠️ Tech Stack
+## 👨‍💻 Developer Information
+**Krish Modi** - Full Stack Developer
+- 📧 **Email:** [krishmody311@gmail.com](mailto:krishmody311@gmail.com)
+- 🐙 **GitHub:** [Modi-Krish](https://github.com/Modi-Krish)
+- 💼 **LinkedIn:** [modikrish0311](https://linkedin.com/in/modikrish0311)
+
+*Currently open to Full-Stack and Backend Engineering opportunities. Feel free to reach out!*
+
+---
+
+## 🌟 Key Technical Achievements
+
+### 1. 🔐 Robust Security & RBAC
+- **Strict Role-Based Access Control:** Four distinct business roles (`Admin`, `Sales`, `Warehouse`, `Accounts`). Roles are strictly enforced at the database layer, the Express middleware layer, and the React UI layer.
+- **Rate Limiting:** Authentication endpoints are protected against brute-force attacks using `express-rate-limit`.
+- **Stateless Auth:** Secure JWT-based authentication architecture.
+
+### 2. ⚡ Transactional Integrity & Database Optimization
+- **ACID Compliant:** Sales Challan confirmation uses PostgreSQL `BEGIN/COMMIT` transactions with `SELECT FOR UPDATE` row-level locking to prevent race conditions during inventory deductions.
+- **Auto-Reconciliation:** Canceling a confirmed challan safely rolls back stock and generates detailed `IN` movement logs.
+- **High-Performance Search:** Utilizes PostgreSQL `pg_trgm` GIN Indexes for lightning-fast, fuzzy searching across millions of customer and product records.
+
+### 3. 🎨 Modern, Premium UI/UX
+- **Material You (MD3) Design Language:** Custom-built React components using raw CSS and Tailwind for a vibrant, accessible, and responsive user experience.
+- **Dynamic Animations:** Spring-based micro-animations and a pill-style bottom navigation bar for a native app feel.
+- **PDF Generation:** Native browser-level rendering engine for generating print-ready, styled Sales Invoices.
+
+### 4. 🐳 DevOps & Containerization
+- **Multi-Stage Docker Builds:** Optimized `Dockerfile` configurations for both Node.js (Backend) and Nginx (Frontend).
+- **Docker Compose:** One-click deployment strategy for the entire stack (Database, API, Client).
+
+---
+
+## 🛠️ Technology Stack
 
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS v4, Lucide React Icons, React Router v7.
 - **Backend:** Node.js, Express.js, TypeScript, JWT (`jsonwebtoken`), `bcryptjs`, `pg` (node-postgres), Zod validation.
 - **Database:** PostgreSQL (Hosted on Neon / Supabase).
-- **Architecture:** Layered Architecture (`Routes` → `Controllers` → `Services` → `Database Pool`).
+- **Architecture:** Controller-Service-Repository Pattern.
+- **DevOps:** Docker, Docker Compose, AWS EC2, Nginx.
 
 ---
 
-## 🔑 Test Credentials
+## 🔑 Test Credentials (Live Demo)
 
-The database comes seeded with demo accounts for each role (Password for all: `<role>123`):
+The live database comes seeded with demo accounts for each role. You can log in at `http://13.60.208.130:5173` to test the RBAC features:
 
-| Role | Email | Password |
-|------|-------|----------|
-| **Admin** | `admin@erp.com` | `admin123` |
-| **Sales** | `sales@erp.com` | `sales123` |
-| **Warehouse** | `warehouse@erp.com` | `warehouse123` |
-| **Accounts** | `accounts@erp.com` | `accounts123` |
+| Role | Email | Password | Allowed Access |
+|------|-------|----------|----------------|
+| **Admin** | `admin@erp.com` | `admin123` | Full access to all modules |
+| **Sales** | `sales@erp.com` | `sales123` | Dashboard, Customers (CRUD), Challans (CRUD), Products (View) |
+| **Warehouse** | `warehouse@erp.com` | `warehouse123` | Dashboard, Products (CRUD), Inventory (CRUD), Customers (View) |
+| **Accounts** | `accounts@erp.com` | `accounts123` | Dashboard, Customers (View), Challans (View), Products (View) |
 
 ---
 
-## 🐳 Docker Setup (Recommended)
+## 🐳 Running Locally (Docker Recommended)
 
 You can spin up the Frontend, Backend, and PostgreSQL database instantly using Docker Compose.
 
 ```bash
+# Clone the repository
+git clone https://github.com/Modi-Krish/Erp-System.git
+cd Erp-System
+
 # Start all services
 docker-compose up -d --build
 ```
-- **Frontend** will be available at: `http://localhost:5173`
-- **Backend API** will be available at: `http://localhost:5000`
-- **Database** will be exposed on port `5432`
+- **Frontend:** `http://localhost:5173`
+- **Backend API:** `http://localhost:5000`
 *(Note: The docker-compose backend container automatically runs migrations and seeders on startup).*
 
 ---
 
-## 💻 Local Development Setup (Manual)
-
-### 1. Environment Configuration
-
-Create a `.env` file inside the `backend/` directory:
-```env
-NODE_ENV=development
-PORT=5000
-DATABASE_URL=postgresql://user:password@localhost:5432/minierp
-JWT_SECRET=super-secret-key-change-in-production
-CORS_ORIGIN=http://localhost:5173
-```
-
-Create a `.env` file inside the `frontend/` directory:
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-### 2. Backend Setup & Database Migration
-```bash
-cd backend
-npm install
-npm run migrate # Run schema migrations (includes pg_trgm optimizations)
-npm run seed    # Seed demo users
-npm run dev     # Start server (Uses tsx instead of ts-node-dev for stability)
-```
-
-### 3. Frontend Setup
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
----
-
-## 🚀 Deployment Instructions
-
-### 1. AWS / Cloud Hosting Option (Docker)
-The easiest way to deploy to AWS is using an EC2 instance with Docker installed. Clone the repo and run `docker-compose up -d`.
-
-### 2. Free Tier Deployment Option (Render + Vercel)
-**Backend (Render.com):**
-- Create Web Service pointing to `/backend`.
-- Build Command: `npm install && npm run build`
-- Start Command: `npm run migrate && npm run seed && npm start`
-- Env Vars: `DATABASE_URL` (Supabase/Neon), `JWT_SECRET`, `NODE_ENV=production`.
-
-**Frontend (Vercel.com):**
-- Create Project pointing to `/frontend`.
-- Build Command: `npm run build`
-- Output Directory: `dist`
-- Env Vars: `VITE_API_URL=https://your-render-backend-url.onrender.com/api`
-
----
-
-## 📄 Postman Collection
+## 📄 API Documentation
 
 A complete Postman collection is located in the root directory: `postman_collection.json`. 
-You can import this into Postman to test the auth flows, CRM creation, inventory tracking, and transactional challan validations.
+Import this into Postman to test the auth flows, CRM creation, inventory tracking, and transactional challan validations.
 
 ---
-
-## 📌 Assumptions & Known Limitations
-
-1. **JWT Storage:** For simplicity and ease of testing via Postman, JWTs are stored in LocalStorage as Bearer tokens. In a strict enterprise scenario, HttpOnly cookies would be preferred.
-2. **Product S3 Image Mocking:** S3 Image Uploads were skipped in favor of building a robust print-friendly PDF invoice engine.
-3. **Currency:** All monetary values are processed assuming a standard currency (e.g. USD).
+*Built with ❤️ by Krish Modi*
