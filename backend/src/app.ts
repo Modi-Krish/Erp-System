@@ -4,6 +4,14 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import { env } from './config/environment';
 
+import authRoutes from './routes/auth.routes';
+import customerRoutes from './routes/customer.routes';
+import productRoutes from './routes/product.routes';
+import inventoryRoutes from './routes/inventory.routes';
+import challanRoutes from './routes/challan.routes';
+import dashboardRoutes from './routes/dashboard.routes';
+import { errorMiddleware } from './middleware/error.middleware';
+
 const app = express();
 
 // 1. Security headers
@@ -38,9 +46,16 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
-// Routes will be registered here (Steps 14, 19, 23, 27, 34)
+// 6. API Routes
+app.use('/api/auth', authRoutes);
+app.use('/api', authRoutes); // for /api/users
+app.use('/api/customers', customerRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/inventory', inventoryRoutes);
+app.use('/api/challans', challanRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
-// 6. 404 handler
+// 7. 404 handler
 app.use((_req, res) => {
   res.status(404).json({
     success: false,
@@ -51,6 +66,7 @@ app.use((_req, res) => {
   });
 });
 
-// 7. Error middleware will be added in Step 10
+// 8. Centralized Error Middleware (MUST BE LAST)
+app.use(errorMiddleware);
 
 export default app;
