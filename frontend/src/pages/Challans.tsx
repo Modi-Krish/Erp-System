@@ -3,10 +3,11 @@ import api from '../services/api';
 import { Challan, Customer, Product, PaginationInfo } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { Badge } from '../components/common/Badge';
+import { Button } from '../components/common/Button';
 import { Modal } from '../components/common/Modal';
 import { Pagination } from '../components/common/Pagination';
 import { Toast } from '../components/common/Toast';
-import { Plus, Search, FileText, CheckCircle2, XCircle, Trash2, Eye, ShoppingCart, ArrowRight } from 'lucide-react';
+import { Plus, Search, FileText, CheckCircle2, Trash2, Eye, ShoppingCart } from 'lucide-react';
 
 interface ChallanItemInput {
   product_id: string;
@@ -171,7 +172,6 @@ export const Challans: React.FC = () => {
     }
   };
 
-  // Calculate total items
   const totalItemQty = itemRows.reduce((sum, item) => sum + (item.quantity || 0), 0);
 
   return (
@@ -179,42 +179,38 @@ export const Challans: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-100 tracking-tight">
+          <h1 className="text-2xl font-extrabold text-[#1C1B1F] tracking-tight">
             Sales Challans
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#49454F] mt-1 font-medium">
             Create sales documents, manage draft challans, and trigger stock deduction on confirmation
           </p>
         </div>
 
         {canEdit && (
-          <button
-            onClick={handleOpenCreateModal}
-            className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-xs shadow-lg shadow-indigo-500/25 transition-all duration-200"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Create Sales Challan</span>
-          </button>
+          <Button variant="filled" icon={Plus} onClick={handleOpenCreateModal}>
+            Create Sales Challan
+          </Button>
         )}
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/80 flex flex-col md:flex-row gap-3">
+      <div className="p-4 rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 flex flex-col md:flex-row gap-3 shadow-xs">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+          <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-[#49454F]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by challan number, customer, business name..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 placeholder-slate-500 text-xs focus:outline-none focus:border-indigo-500"
+            className="w-full pl-10 pr-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] placeholder-[#49454F]/60 text-xs focus:outline-none transition-colors"
           />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-xs focus:outline-none focus:border-indigo-500"
+          className="px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] text-xs focus:outline-none"
         >
           <option value="">All Statuses</option>
           <option value="DRAFT">Draft</option>
@@ -224,10 +220,10 @@ export const Challans: React.FC = () => {
       </div>
 
       {/* Challans Table */}
-      <div className="rounded-2xl bg-slate-900/80 border border-slate-800/80 overflow-hidden shadow-xl">
+      <div className="rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-900/90 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider">
+          <table className="w-full text-left text-xs text-[#1C1B1F]">
+            <thead className="bg-[#ECE6F0] border-b border-[#79747E]/20 text-[#49454F] font-bold uppercase tracking-wider">
               <tr>
                 <th className="px-6 py-4">Challan Number</th>
                 <th className="px-6 py-4">Customer</th>
@@ -238,33 +234,33 @@ export const Challans: React.FC = () => {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-[#79747E]/10">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
+                  <td colSpan={6} className="px-6 py-12 text-center text-[#49454F]">
                     Loading sales challans...
                   </td>
                 </tr>
               ) : challans.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
+                  <td colSpan={6} className="px-6 py-12 text-center text-[#49454F]">
                     No sales challans found.
                   </td>
                 </tr>
               ) : (
                 challans.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="px-6 py-4 font-bold text-slate-100 flex items-center">
-                      <FileText className="w-3.5 h-3.5 mr-2 text-indigo-400" />
+                  <tr key={c.id} className="hover:bg-[#E8DEF8]/40 transition-colors">
+                    <td className="px-6 py-4 font-bold text-[#1C1B1F] flex items-center">
+                      <FileText className="w-3.5 h-3.5 mr-2 text-[#6750A4]" />
                       {c.challan_number}
                     </td>
 
                     <td className="px-6 py-4">
-                      <p className="font-semibold text-slate-200">{c.customer_name}</p>
-                      <p className="text-[11px] text-slate-400">{c.customer_business_name}</p>
+                      <p className="font-bold text-[#1C1B1F]">{c.customer_name}</p>
+                      <p className="text-[11px] text-[#49454F]">{c.customer_business_name}</p>
                     </td>
 
-                    <td className="px-6 py-4 font-bold text-slate-200">
+                    <td className="px-6 py-4 font-bold text-[#1C1B1F]">
                       {c.total_quantity} items
                     </td>
 
@@ -282,17 +278,18 @@ export const Challans: React.FC = () => {
                       </Badge>
                     </td>
 
-                    <td className="px-6 py-4 text-slate-400">
+                    <td className="px-6 py-4 text-[#49454F]">
                       {new Date(c.created_at).toLocaleDateString()}
                     </td>
 
                     <td className="px-6 py-4 text-right">
                       <button
                         onClick={() => handleViewDetail(c.id)}
-                        className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg border border-slate-800 bg-slate-950 hover:bg-slate-800 text-slate-300 font-semibold text-[11px] transition-colors"
+                        className="p-2 rounded-full bg-[#E8DEF8] text-[#1D192B] hover:bg-[#6750A4]/20 active:scale-95 transition-all inline-flex items-center space-x-1"
+                        title="View Details"
                       >
                         <Eye className="w-3.5 h-3.5" />
-                        <span>View</span>
+                        <span className="font-bold text-[11px]">View</span>
                       </button>
                     </td>
                   </tr>
@@ -313,19 +310,19 @@ export const Challans: React.FC = () => {
         maxWidth="2xl"
       >
         {formError && (
-          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs">
+          <div className="p-3 rounded-2xl bg-[#FCE8E6] border border-[#EA4335]/30 text-[#C5221F] text-xs font-semibold">
             {formError}
           </div>
         )}
 
         <form onSubmit={handleCreateSubmit} className="space-y-4 text-xs">
           <div>
-            <label className="block font-semibold text-slate-300 mb-1">Select Customer *</label>
+            <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Select Customer *</label>
             <select
               required
               value={selectedCustomerId}
               onChange={(e) => setSelectedCustomerId(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+              className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
             >
               {customers.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -337,11 +334,11 @@ export const Challans: React.FC = () => {
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="font-semibold text-slate-300">Add Products *</label>
+              <label className="font-semibold text-[#49454F] uppercase tracking-wider">Add Products *</label>
               <button
                 type="button"
                 onClick={handleAddItemRow}
-                className="text-indigo-400 hover:text-indigo-300 font-bold text-xs flex items-center space-x-1"
+                className="text-[#6750A4] hover:text-[#21005D] font-bold text-xs flex items-center space-x-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Item Row</span>
@@ -356,13 +353,13 @@ export const Challans: React.FC = () => {
               return (
                 <div
                   key={index}
-                  className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 flex flex-col sm:flex-row items-center gap-3"
+                  className="p-3.5 rounded-2xl bg-[#E7E0EC]/60 border border-[#79747E]/20 flex flex-col sm:flex-row items-center gap-3"
                 >
                   <div className="flex-1 w-full">
                     <select
                       value={row.product_id}
                       onChange={(e) => handleItemChange(index, 'product_id', e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2 rounded-t-lg rounded-b-none bg-[#ECE6F0] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] text-xs focus:outline-none"
                     >
                       {products.map((p) => (
                         <option key={p.id} value={p.id}>
@@ -381,11 +378,11 @@ export const Challans: React.FC = () => {
                       onChange={(e) =>
                         handleItemChange(index, 'quantity', parseInt(e.target.value) || 1)
                       }
-                      className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 text-xs text-center focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2 rounded-t-lg rounded-b-none bg-[#ECE6F0] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] text-xs text-center focus:outline-none font-bold"
                     />
                   </div>
 
-                  <div className="w-28 text-right font-bold text-slate-200 text-xs">
+                  <div className="w-28 text-right font-extrabold text-[#1C1B1F] text-xs">
                     ₹{subtotal.toLocaleString('en-IN')}
                   </div>
 
@@ -393,7 +390,7 @@ export const Challans: React.FC = () => {
                     type="button"
                     onClick={() => handleRemoveItemRow(index)}
                     disabled={itemRows.length <= 1}
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 disabled:opacity-30"
+                    className="p-1.5 rounded-full text-[#49454F] hover:bg-[#FCE8E6] hover:text-[#C5221F] disabled:opacity-30 transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -402,25 +399,18 @@ export const Challans: React.FC = () => {
             })}
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between text-xs">
-            <span className="font-semibold text-slate-400">Total Quantity:</span>
-            <span className="text-base font-extrabold text-indigo-400">{totalItemQty} items</span>
+          <div className="p-4 rounded-2xl bg-[#E8DEF8] border border-[#79747E]/10 flex items-center justify-between text-xs">
+            <span className="font-bold text-[#1D192B]">Total Quantity:</span>
+            <span className="text-base font-extrabold text-[#6750A4]">{totalItemQty} items</span>
           </div>
 
           <div className="pt-4 flex justify-end space-x-3">
-            <button
-              type="button"
-              onClick={() => setIsCreateModalOpen(false)}
-              className="px-4 py-2 rounded-xl border border-slate-800 text-slate-400 hover:text-slate-200"
-            >
+            <Button type="button" variant="text" onClick={() => setIsCreateModalOpen(false)}>
               Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold"
-            >
+            </Button>
+            <Button type="submit" variant="filled">
               Save as Draft
-            </button>
+            </Button>
           </div>
         </form>
       </Modal>
@@ -434,16 +424,16 @@ export const Challans: React.FC = () => {
           maxWidth="2xl"
         >
           <div className="space-y-6 text-xs">
-            {/* Top Details */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-slate-950 border border-slate-800/80">
+            {/* Top Details Card */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-[#F3EDF7] border border-[#79747E]/20">
               <div>
-                <p className="text-slate-500 font-semibold uppercase text-[10px]">Customer</p>
-                <p className="font-bold text-slate-200 mt-0.5">{selectedChallan.customer_name}</p>
-                <p className="text-[11px] text-slate-400">{selectedChallan.customer_business_name}</p>
+                <p className="text-[#49454F] font-bold uppercase text-[10px]">Customer</p>
+                <p className="font-bold text-[#1C1B1F] mt-0.5">{selectedChallan.customer_name}</p>
+                <p className="text-[11px] text-[#49454F]">{selectedChallan.customer_business_name}</p>
               </div>
 
               <div>
-                <p className="text-slate-500 font-semibold uppercase text-[10px]">Status</p>
+                <p className="text-[#49454F] font-bold uppercase text-[10px]">Status</p>
                 <div className="mt-1">
                   <Badge
                     variant={
@@ -460,13 +450,13 @@ export const Challans: React.FC = () => {
               </div>
 
               <div>
-                <p className="text-slate-500 font-semibold uppercase text-[10px]">Created By</p>
-                <p className="font-bold text-slate-200 mt-0.5">{selectedChallan.created_by_name}</p>
+                <p className="text-[#49454F] font-bold uppercase text-[10px]">Created By</p>
+                <p className="font-bold text-[#1C1B1F] mt-0.5">{selectedChallan.created_by_name}</p>
               </div>
 
               <div>
-                <p className="text-slate-500 font-semibold uppercase text-[10px]">Created Date</p>
-                <p className="font-bold text-slate-200 mt-0.5">
+                <p className="text-[#49454F] font-bold uppercase text-[10px]">Created Date</p>
+                <p className="font-bold text-[#1C1B1F] mt-0.5">
                   {new Date(selectedChallan.created_at).toLocaleDateString()}
                 </p>
               </div>
@@ -474,14 +464,14 @@ export const Challans: React.FC = () => {
 
             {/* Product Snapshots Table */}
             <div>
-              <h4 className="font-bold text-slate-200 mb-2 flex items-center space-x-1.5">
-                <ShoppingCart className="w-4 h-4 text-indigo-400" />
+              <h4 className="font-bold text-[#1C1B1F] mb-2 flex items-center space-x-1.5">
+                <ShoppingCart className="w-4 h-4 text-[#6750A4]" />
                 <span>Frozen Product Snapshots</span>
               </h4>
 
-              <div className="border border-slate-800 rounded-xl overflow-hidden">
-                <table className="w-full text-left text-xs text-slate-300">
-                  <thead className="bg-slate-950 border-b border-slate-800 text-slate-400 font-semibold uppercase">
+              <div className="border border-[#79747E]/20 rounded-2xl overflow-hidden bg-[#FFFBFE]">
+                <table className="w-full text-left text-xs text-[#1C1B1F]">
+                  <thead className="bg-[#ECE6F0] border-b border-[#79747E]/20 text-[#49454F] font-bold uppercase">
                     <tr>
                       <th className="p-3">Product (Snapshot)</th>
                       <th className="p-3">SKU</th>
@@ -490,21 +480,21 @@ export const Challans: React.FC = () => {
                       <th className="p-3 text-right">Subtotal</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60">
+                  <tbody className="divide-y divide-[#79747E]/10">
                     {selectedChallan.items?.map((item) => {
                       const price = Number(item.unit_price_snapshot);
                       const sub = price * item.quantity;
                       return (
                         <tr key={item.id}>
-                          <td className="p-3 font-semibold text-slate-200">
+                          <td className="p-3 font-bold text-[#1C1B1F]">
                             {item.product_name_snapshot}
                           </td>
-                          <td className="p-3 font-mono text-slate-400">{item.sku_snapshot}</td>
-                          <td className="p-3 font-bold text-slate-200">
+                          <td className="p-3 font-mono text-[#49454F]">{item.sku_snapshot}</td>
+                          <td className="p-3 font-bold text-[#1C1B1F]">
                             ₹{price.toLocaleString('en-IN')}
                           </td>
-                          <td className="p-3 font-bold text-indigo-400">{item.quantity}</td>
-                          <td className="p-3 text-right font-extrabold text-slate-100">
+                          <td className="p-3 font-extrabold text-[#6750A4]">{item.quantity}</td>
+                          <td className="p-3 text-right font-extrabold text-[#1C1B1F]">
                             ₹{sub.toLocaleString('en-IN')}
                           </td>
                         </tr>
@@ -516,8 +506,8 @@ export const Challans: React.FC = () => {
             </div>
 
             {/* Actions Bar */}
-            <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between">
-              <span className="text-xs text-slate-500">
+            <div className="pt-4 border-t border-[#79747E]/20 flex items-center justify-between">
+              <span className="text-xs font-medium text-[#49454F]">
                 {selectedChallan.status === 'CONFIRMED'
                   ? '✓ Inventory reduced on confirmation'
                   : selectedChallan.status === 'DRAFT'
@@ -528,24 +518,26 @@ export const Challans: React.FC = () => {
               <div className="flex items-center space-x-3">
                 {canEdit && selectedChallan.status === 'DRAFT' && (
                   <>
-                    <button
+                    <Button
                       type="button"
+                      variant="outlined"
                       disabled={actionLoading}
                       onClick={() => handleCancelChallan(selectedChallan.id)}
-                      className="px-4 py-2 rounded-xl border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 font-bold"
+                      className="!border-[#C5221F] !text-[#C5221F] hover:!bg-[#FCE8E6]"
                     >
                       Cancel Challan
-                    </button>
+                    </Button>
 
-                    <button
+                    <Button
                       type="button"
+                      variant="filled"
                       disabled={actionLoading}
                       onClick={() => handleConfirmChallan(selectedChallan.id)}
-                      className="inline-flex items-center space-x-1.5 px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold shadow-lg shadow-emerald-500/20"
+                      icon={CheckCircle2}
+                      className="!bg-[#137333] hover:!bg-[#137333]/90"
                     >
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>{actionLoading ? 'Processing...' : 'Confirm Challan'}</span>
-                    </button>
+                      {actionLoading ? 'Processing...' : 'Confirm Challan'}
+                    </Button>
                   </>
                 )}
               </div>

@@ -9,20 +9,20 @@ interface ToastProps {
 
 export const Toast: React.FC<ToastProps> = ({ type, message, onClose }) => {
   const styles = {
-    success: 'bg-emerald-950/90 border-emerald-800 text-emerald-300',
-    error: 'bg-rose-950/90 border-rose-800 text-rose-300',
-    info: 'bg-sky-950/90 border-sky-800 text-sky-300',
+    success: 'bg-[#E6F4EA] text-[#137333] border border-[#34A853]/30',
+    error: 'bg-[#FCE8E6] text-[#C5221F] border border-[#EA4335]/30',
+    info: 'bg-[#E8F0FE] text-[#1A73E8] border border-[#4285F4]/30',
   };
 
   const Icon = type === 'success' ? CheckCircle2 : type === 'error' ? AlertTriangle : Info;
 
   return (
     <div
-      className={`fixed bottom-6 right-6 z-50 flex items-center space-x-3 px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md animate-slideUp max-w-md ${styles[type]}`}
+      className={`fixed bottom-6 right-6 z-50 flex items-center space-x-3 px-5 py-3.5 rounded-full shadow-lg backdrop-blur-md animate-slideUp max-w-md ${styles[type]}`}
     >
       <Icon className="w-5 h-5 flex-shrink-0" />
-      <span className="text-sm font-medium">{message}</span>
-      <button onClick={onClose} className="p-1 hover:opacity-80 transition-opacity">
+      <span className="text-xs font-semibold tracking-wide">{message}</span>
+      <button onClick={onClose} className="p-1 rounded-full hover:bg-black/5 transition-colors">
         <X className="w-4 h-4" />
       </button>
     </div>

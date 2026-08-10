@@ -3,10 +3,11 @@ import api from '../services/api';
 import { Customer, CustomerType, CustomerStatus, PaginationInfo } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { Badge } from '../components/common/Badge';
+import { Button } from '../components/common/Button';
 import { Modal } from '../components/common/Modal';
 import { Pagination } from '../components/common/Pagination';
 import { Toast } from '../components/common/Toast';
-import { Plus, Search, Filter, Calendar, Phone, Mail, Building2, FileText, Edit2 } from 'lucide-react';
+import { Plus, Search, Calendar, Phone, Mail, Building2, Edit2 } from 'lucide-react';
 
 export const Customers: React.FC = () => {
   const { hasRole } = useAuth();
@@ -53,7 +54,7 @@ export const Customers: React.FC = () => {
         setCustomers(res.data.data);
         if (res.data.pagination) setPagination(res.data.pagination);
       }
-    } catch (err: any) {
+    } catch {
       setToast({ type: 'error', message: 'Failed to fetch customers' });
     } finally {
       setLoading(false);
@@ -120,48 +121,46 @@ export const Customers: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
+      {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-100 tracking-tight">
+          <h1 className="text-2xl font-extrabold text-[#1C1B1F] tracking-tight">
             Customer CRM
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#49454F] mt-1 font-medium">
             Manage clients, leads, contact details, and follow-up notes
           </p>
         </div>
 
         {canEdit && (
-          <button
+          <Button
+            variant="filled"
+            icon={Plus}
             onClick={() => handleOpenModal()}
-            className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 hover:from-indigo-500 hover:to-sky-400 text-white font-bold text-xs shadow-lg shadow-indigo-500/25 transition-all duration-200"
           >
-            <Plus className="w-4 h-4" />
-            <span>Add Customer</span>
-          </button>
+            Add Customer
+          </Button>
         )}
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800/80 flex flex-col md:flex-row gap-3">
-        {/* Search */}
+      <div className="p-4 rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 flex flex-col md:flex-row gap-3 shadow-xs">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-500" />
+          <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-[#49454F]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, business, mobile or email..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 placeholder-slate-500 text-xs focus:outline-none focus:border-indigo-500"
+            className="w-full pl-10 pr-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] focus:bg-[#ECE6F0] text-[#1C1B1F] placeholder-[#49454F]/60 text-xs focus:outline-none transition-colors"
           />
         </div>
 
-        {/* Filters */}
         <div className="flex items-center space-x-3">
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-xs focus:outline-none focus:border-indigo-500"
+            className="px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] text-xs focus:outline-none"
           >
             <option value="">All Statuses</option>
             <option value="ACTIVE">Active</option>
@@ -172,7 +171,7 @@ export const Customers: React.FC = () => {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300 text-xs focus:outline-none focus:border-indigo-500"
+            className="px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] text-xs focus:outline-none"
           >
             <option value="">All Types</option>
             <option value="WHOLESALE">Wholesale</option>
@@ -183,10 +182,10 @@ export const Customers: React.FC = () => {
       </div>
 
       {/* Customers Table */}
-      <div className="rounded-2xl bg-slate-900/80 border border-slate-800/80 overflow-hidden shadow-xl">
+      <div className="rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-300">
-            <thead className="bg-slate-900/90 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider">
+          <table className="w-full text-left text-xs text-[#1C1B1F]">
+            <thead className="bg-[#ECE6F0] border-b border-[#79747E]/20 text-[#49454F] font-bold uppercase tracking-wider">
               <tr>
                 <th className="px-6 py-4">Customer / Business</th>
                 <th className="px-6 py-4">Contact Info</th>
@@ -197,48 +196,48 @@ export const Customers: React.FC = () => {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-[#79747E]/10">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
+                  <td colSpan={6} className="px-6 py-12 text-center text-[#49454F]">
                     Loading customers...
                   </td>
                 </tr>
               ) : customers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
+                  <td colSpan={6} className="px-6 py-12 text-center text-[#49454F]">
                     No customers found matching your criteria.
                   </td>
                 </tr>
               ) : (
                 customers.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-800/30 transition-colors">
+                  <tr key={c.id} className="hover:bg-[#E8DEF8]/40 transition-colors">
                     <td className="px-6 py-4">
-                      <p className="font-bold text-slate-100">{c.name}</p>
-                      <p className="text-[11px] text-slate-400 flex items-center mt-0.5">
-                        <Building2 className="w-3 h-3 mr-1 text-slate-500" />
+                      <p className="font-bold text-[#1C1B1F]">{c.name}</p>
+                      <p className="text-[11px] text-[#49454F] flex items-center mt-0.5 font-medium">
+                        <Building2 className="w-3 h-3 mr-1 text-[#49454F]" />
                         {c.business_name}
                       </p>
                       {c.gst_number && (
-                        <p className="text-[10px] text-indigo-400 font-mono mt-0.5">
+                        <p className="text-[10px] text-[#6750A4] font-mono mt-0.5 font-bold">
                           GST: {c.gst_number}
                         </p>
                       )}
                     </td>
 
                     <td className="px-6 py-4 space-y-0.5">
-                      <p className="flex items-center text-slate-300">
-                        <Phone className="w-3 h-3 mr-1.5 text-slate-500" />
+                      <p className="flex items-center text-[#1C1B1F] font-medium">
+                        <Phone className="w-3 h-3 mr-1.5 text-[#49454F]" />
                         {c.mobile}
                       </p>
-                      <p className="flex items-center text-slate-400 text-[11px]">
-                        <Mail className="w-3 h-3 mr-1.5 text-slate-500" />
+                      <p className="flex items-center text-[#49454F] text-[11px]">
+                        <Mail className="w-3 h-3 mr-1.5 text-[#49454F]" />
                         {c.email}
                       </p>
                     </td>
 
                     <td className="px-6 py-4">
-                      <Badge variant={c.customer_type === 'DISTRIBUTOR' ? 'violet' : c.customer_type === 'WHOLESALE' ? 'sky' : 'slate'}>
+                      <Badge variant={c.customer_type === 'DISTRIBUTOR' ? 'tertiary' : c.customer_type === 'WHOLESALE' ? 'primary' : 'secondary'}>
                         {c.customer_type}
                       </Badge>
                     </td>
@@ -251,12 +250,12 @@ export const Customers: React.FC = () => {
 
                     <td className="px-6 py-4">
                       {c.follow_up_date ? (
-                        <div className="flex items-center space-x-1.5 text-amber-400 font-medium">
+                        <div className="flex items-center space-x-1.5 text-[#B06000] font-bold">
                           <Calendar className="w-3.5 h-3.5" />
                           <span>{new Date(c.follow_up_date).toLocaleDateString()}</span>
                         </div>
                       ) : (
-                        <span className="text-slate-600">-</span>
+                        <span className="text-[#49454F]">-</span>
                       )}
                     </td>
 
@@ -264,7 +263,7 @@ export const Customers: React.FC = () => {
                       <td className="px-6 py-4 text-right">
                         <button
                           onClick={() => handleOpenModal(c)}
-                          className="p-1.5 rounded-lg border border-slate-800 bg-slate-950 hover:bg-slate-800 text-slate-300 transition-colors"
+                          className="p-2 rounded-full bg-[#E8DEF8] text-[#1D192B] hover:bg-[#6750A4]/20 active:scale-95 transition-all"
                           title="Edit Customer"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -288,7 +287,7 @@ export const Customers: React.FC = () => {
         title={editingCustomer ? 'Edit Customer' : 'Add New Customer'}
       >
         {formError && (
-          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs">
+          <div className="p-3 rounded-2xl bg-[#FCE8E6] border border-[#EA4335]/30 text-[#C5221F] text-xs font-semibold">
             {formError}
           </div>
         )}
@@ -296,59 +295,59 @@ export const Customers: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-300 mb-1">Customer Name *</label>
+              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Customer Name *</label>
               <input
                 type="text"
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-300 mb-1">Business Name *</label>
+              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Business Name *</label>
               <input
                 type="text"
                 required
                 value={formData.business_name}
                 onChange={(e) => setFormData({ ...formData, business_name: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-300 mb-1">Mobile Number *</label>
+              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Mobile Number *</label>
               <input
                 type="text"
                 required
                 value={formData.mobile}
                 onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-300 mb-1">Email Address *</label>
+              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Email Address *</label>
               <input
                 type="email"
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block font-semibold text-slate-300 mb-1">Customer Type *</label>
+              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Customer Type *</label>
               <select
                 value={formData.customer_type}
                 onChange={(e) => setFormData({ ...formData, customer_type: e.target.value as CustomerType })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
               >
                 <option value="WHOLESALE">Wholesale</option>
                 <option value="RETAIL">Retail</option>
@@ -357,11 +356,11 @@ export const Customers: React.FC = () => {
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-300 mb-1">Status *</label>
+              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Status *</label>
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value as CustomerStatus })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
               >
                 <option value="ACTIVE">Active</option>
                 <option value="LEAD">Lead</option>
@@ -370,65 +369,58 @@ export const Customers: React.FC = () => {
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-300 mb-1">GST Number (Optional)</label>
+              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">GST Number (Optional)</label>
               <input
                 type="text"
                 value={formData.gst_number}
                 onChange={(e) => setFormData({ ...formData, gst_number: e.target.value })}
                 placeholder="22AAAAA0000A1Z5"
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none font-mono"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-semibold text-slate-300 mb-1">Address *</label>
+            <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Address *</label>
             <textarea
               required
               rows={2}
               value={formData.address}
               onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+              className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-slate-300 mb-1">Follow-up Date (Optional)</label>
+              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Follow-up Date (Optional)</label>
               <input
                 type="date"
                 value={formData.follow_up_date}
                 onChange={(e) => setFormData({ ...formData, follow_up_date: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-300 mb-1">CRM Notes (Optional)</label>
+              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">CRM Notes (Optional)</label>
               <input
                 type="text"
                 value={formData.notes}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                 placeholder="Key client preferences, deal status..."
-                className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 focus:outline-none focus:border-indigo-500"
+                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="pt-4 flex justify-end space-x-3">
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(false)}
-              className="px-4 py-2 rounded-xl border border-slate-800 text-slate-400 hover:text-slate-200"
-            >
+            <Button type="button" variant="text" onClick={() => setIsModalOpen(false)}>
               Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold"
-            >
+            </Button>
+            <Button type="submit" variant="filled">
               Save Customer
-            </button>
+            </Button>
           </div>
         </form>
       </Modal>

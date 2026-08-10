@@ -1,34 +1,118 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --font-roboto: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* Material You (MD3) Purple/Violet Tonal Palette */
+    --md-background: #FFFBFE;
+    --md-on-background: #1C1B1F;
+    --md-primary: #6750A4;
+    --md-on-primary: #FFFFFF;
+    --md-primary-container: #EADDFF;
+    --md-on-primary-container: #21005D;
+    --md-secondary-container: #E8DEF8;
+    --md-on-secondary-container: #1D192B;
+    --md-tertiary: #7D5260;
+    --md-on-tertiary: #FFFFFF;
+    --md-tertiary-container: #FFD8E4;
+    --md-on-tertiary-container: #31111D;
+    --md-surface-container: #F3EDF7;
+    --md-surface-container-high: #ECE6F0;
+    --md-surface-container-low: #E7E0EC;
+    --md-outline: #79747E;
+    --md-on-surface-variant: #49454F;
+    --md-shadow: rgba(0, 0, 0, 0.08);
+
+    /* MD3 Easing Curve */
+    --md-easing: cubic-bezier(0.2, 0, 0, 1);
+  }
+
   body {
-    @apply bg-slate-950 text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white;
+    font-family: var(--font-roboto);
+    background-color: var(--md-background);
+    color: var(--md-on-background);
+    -webkit-font-smoothing: antialiased;
   }
 }
 
+/* Material Design 3 Custom Utility Classes */
+
+/* MD3 Signature Filled Input Style */
+.md3-input-filled {
+  background-color: var(--md-surface-container-low);
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+  border-bottom: 2px solid var(--md-outline);
+  color: var(--md-on-background);
+  transition: border-color 200ms var(--md-easing), background-color 200ms var(--md-easing);
+}
+
+.md3-input-filled:focus {
+  outline: none;
+  border-bottom-color: var(--md-primary);
+  background-color: var(--md-surface-container-high);
+}
+
+/* MD3 Pill Buttons & Chips */
+.md3-pill {
+  border-radius: 9999px;
+  transition: all 300ms var(--md-easing);
+}
+
+/* MD3 Surface Cards */
+.md3-card {
+  background-color: var(--md-surface-container);
+  border-radius: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 300ms var(--md-easing);
+}
+
+.md3-card-interactive {
+  background-color: var(--md-surface-container);
+  border-radius: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 300ms var(--md-easing);
+}
+
+.md3-card-interactive:hover {
+  box-shadow: 0 8px 16px -2px rgba(103, 80, 164, 0.1), 0 4px 8px -2px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* MD3 Modal Dialog */
+.md3-dialog {
+  background-color: var(--md-surface-container-high);
+  border-radius: 28px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+/* Organic Micro-Animations */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 @keyframes scaleUp {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.94); }
   to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.25s ease-out forwards;
+  animation: fadeIn 300ms var(--md-easing) forwards;
 }
 
 .animate-scaleUp {
-  animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: scaleUp 300ms var(--md-easing) forwards;
 }
 
 .animate-slideUp {
-  animation: slideUp 0.25s ease-out forwards;
+  animation: slideUp 300ms var(--md-easing) forwards;
 }

@@ -41,24 +41,24 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1C1B1F]/60 backdrop-blur-sm animate-fadeIn">
       <div
-        className={`w-full ${maxWidthClasses[maxWidth]} bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-scaleUp`}
+        className={`w-full ${maxWidthClasses[maxWidth]} bg-[#ECE6F0] border border-[#79747E]/20 rounded-[28px] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-scaleUp`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800/80 bg-slate-900/50">
-          <h3 className="text-lg font-bold text-slate-100">{title}</h3>
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#79747E]/20 bg-[#F3EDF7]">
+          <h3 className="text-xl font-bold text-[#1C1B1F] tracking-tight">{title}</h3>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-full text-[#49454F] hover:bg-[#6750A4]/10 hover:text-[#1C1B1F] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto space-y-4 text-slate-300">
+        <div className="p-6 overflow-y-auto space-y-4 text-[#1C1B1F]">
           {children}
         </div>
       </div>
