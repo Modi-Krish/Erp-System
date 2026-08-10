@@ -24,8 +24,9 @@
     --md-on-surface-variant: #49454F;
     --md-shadow: rgba(0, 0, 0, 0.08);
 
-    /* MD3 Easing Curve */
+    /* MD3 Easing Curves */
     --md-easing: cubic-bezier(0.2, 0, 0, 1);
+    --md-spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   body {
@@ -78,7 +79,7 @@
 }
 
 .md3-card-interactive:hover {
-  box-shadow: 0 8px 16px -2px rgba(103, 80, 164, 0.1), 0 4px 8px -2px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 16px -2px rgba(103, 80, 164, 0.12), 0 4px 8px -2px rgba(0, 0, 0, 0.06);
   transform: translateY(-2px) scale(1.01);
 }
 
@@ -86,33 +87,81 @@
 .md3-dialog {
   background-color: var(--md-surface-container-high);
   border-radius: 28px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 25px 50px -12px rgba(103, 80, 164, 0.25), 0 12px 24px -8px rgba(0, 0, 0, 0.12);
 }
 
-/* Organic Micro-Animations */
+/* Enhanced Material You Popup Animations */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes scaleUp {
-  from { opacity: 0; transform: scale(0.94); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
 }
 
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes popupSpring {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(24px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.85);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(103, 80, 164, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(103, 80, 164, 0);
+  }
 }
 
 .animate-fadeIn {
   animation: fadeIn 300ms var(--md-easing) forwards;
 }
 
-.animate-scaleUp {
-  animation: scaleUp 300ms var(--md-easing) forwards;
+.animate-backdrop {
+  animation: backdropFade 300ms var(--md-easing) forwards;
 }
 
-.animate-slideUp {
-  animation: slideUp 300ms var(--md-easing) forwards;
+.animate-popupSpring {
+  animation: popupSpring 400ms var(--md-spring-easing) forwards;
+}
+
+.animate-toastBounce {
+  animation: toastBounce 400ms var(--md-spring-easing) forwards;
+}
+
+.animate-pulseGlow {
+  animation: pulseGlow 2s infinite ease-in-out;
 }
