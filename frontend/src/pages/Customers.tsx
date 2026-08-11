@@ -216,25 +216,33 @@ export const Customers: React.FC = () => {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {customers.map((c) => (
-            <div key={c.id} className="ln-card-interactive p-5 flex flex-col group relative">
+            <div 
+              key={c.id} 
+              className="ln-card-interactive p-5 flex flex-col group relative cursor-pointer"
+              onClick={() => navigate(`/customers/${c.id}`)}
+            >
               
               {/* Card Header */}
               <div className="flex items-start justify-between mb-4">
                 <Badge variant={getBadgeVariant(c.status)}>{c.status}</Badge>
                 {canEdit && (
                   <div className="flex items-center space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <button onClick={() => handleOpenModal(c)} className="p-1 text-[var(--ln-text-secondary)] hover:bg-gray-100 rounded" title="Edit">
+                    <button 
+                      onClick={(e) => { e.stopPropagation(); handleOpenModal(c); }} 
+                      className="p-1 text-[var(--ln-text-secondary)] hover:bg-gray-100 rounded" 
+                      title="Edit"
+                    >
                       <Edit2 className="w-3.5 h-3.5" />
                     </button>
-                    <Link to={`/customers/${c.id}`} className="p-1 text-[var(--ln-text-secondary)] hover:bg-gray-100 rounded" title="View Profile">
+                    <button className="p-1 text-[var(--ln-text-secondary)] hover:bg-gray-100 rounded" title="View Profile">
                       <Eye className="w-3.5 h-3.5" />
-                    </Link>
+                    </button>
                   </div>
                 )}
                 {!canEdit && (
-                  <Link to={`/customers/${c.id}`} className="p-1 text-[var(--ln-text-secondary)] hover:bg-gray-100 rounded" title="View Profile">
+                  <button className="p-1 text-[var(--ln-text-secondary)] hover:bg-gray-100 rounded" title="View Profile">
                     <MoreHorizontal className="w-4 h-4" />
-                  </Link>
+                  </button>
                 )}
               </div>
 

@@ -45,15 +45,28 @@ export async function withTransaction<T>(
   callback: (client: PoolClient) => Promise<T>
 ): Promise<T> {
   const client = await getClient();
+
+  // Attach a dummy error listener to prevent unhandled 'error' events 
+  // from crashing the Node.js process if the connection drops unexpectedly.
+  const errorHandler = (err: Error) => {
+    console.error('Database client error inside transaction:', err.message);
+  };
+  client.on('error', errorHandler);
+
   try {
     await client.query('BEGIN');
     const result = await callback(client);
     await client.query('COMMIT');
     return result;
   } catch (error) {
-    await client.query('ROLLBACK');
+    try {
+      await client.query('ROLLBACK');
+    } catch (rbError) {
+      // Ignore rollback errors if the connection is already dead
+    }
     throw error;
   } finally {
+    client.removeListener('error', errorHandler);
     client.release();
   }
 }

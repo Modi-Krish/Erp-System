@@ -18,6 +18,16 @@ Built with performance, security, and strict Role-Based Access Control (RBAC) in
 
 ---
 
+## 🏗️ System Architecture
+
+The application is built on a modern, containerized stack:
+- **Frontend:** React with TailwindCSS and Vite, offering a fully responsive, Material-inspired Single Page Application (SPA).
+- **Backend:** Node.js with Express.js and TypeScript, handling business logic, validation, and REST API routes via a Controller-Service-Repository pattern.
+- **Database:** PostgreSQL for ACID-compliant, relational data storage.
+- **Deployment:** Fully containerized using Docker and Docker Compose. Hosted live on an AWS EC2 instance.
+
+---
+
 ## 🌟 Key Technical Achievements
 
 ### 1. 🔐 Robust Security & RBAC
@@ -112,6 +122,16 @@ npm run dev
 
 A complete Postman collection is located in the root directory: `postman_collection.json`. 
 Import this into Postman to test the auth flows, CRM creation, inventory tracking, and transactional challan validations.
+
+---
+
+## 🚧 Known Limitations & Future Roadmap
+
+Since this was developed within a strict 48-hour timeframe, a few features remain simplified:
+- **No Email Integration:** Password resets and automated email alerts (like low stock warnings) are not currently hooked up to an SMTP server.
+- **Mobile App:** Currently optimized as a responsive web app. A dedicated React Native app would be a future enhancement.
+- **Advanced Reports:** While the dashboard shows key metrics, customizable PDF analytical reports (e.g., Sales by Region, Top Customers) are not yet implemented.
+- **Pagination Caching:** Server-side pagination is implemented, but advanced client-side caching (like React Query or SWR) could be added to further reduce network waterfalls.
 
 ---
 *Built with ❤️ by Krish Modi*

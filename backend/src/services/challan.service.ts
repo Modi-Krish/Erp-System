@@ -135,7 +135,7 @@ export async function findById(id: string): Promise<Challan> {
  * Stores product snapshots (name, sku, unit price).
  */
 export async function create(data: CreateChallanRequest, userId: string): Promise<Challan> {
-  return withTransaction(async (client) => {
+  const newChallanId = await withTransaction(async (client) => {
     // 1. Verify customer exists
     const customerRes = await client.query('SELECT id FROM customers WHERE id = $1', [data.customer_id]);
     if (customerRes.rows.length === 0) {
@@ -194,15 +194,17 @@ export async function create(data: CreateChallanRequest, userId: string): Promis
       );
     }
 
-    return findById(newChallanId);
+    return newChallanId;
   });
+
+  return findById(newChallanId);
 }
 
 /**
  * Update a DRAFT Challan
  */
 export async function update(id: string, data: UpdateChallanRequest): Promise<Challan> {
-  return withTransaction(async (client) => {
+  await withTransaction(async (client) => {
     const existingRes = await client.query('SELECT status FROM challans WHERE id = $1', [id]);
     if (existingRes.rows.length === 0) {
       throw new NotFoundError('Challan not found');
@@ -258,8 +260,10 @@ export async function update(id: string, data: UpdateChallanRequest): Promise<Ch
       );
     }
 
-    return findById(id);
+    return id;
   });
+
+  return findById(id);
 }
 
 /**
@@ -271,7 +275,7 @@ export async function update(id: string, data: UpdateChallanRequest): Promise<Ch
  * 5. Update status to CONFIRMED.
  */
 export async function confirmChallan(id: string, userId: string): Promise<Challan> {
-  return withTransaction(async (client) => {
+  await withTransaction(async (client) => {
     // Check challan
     const challanRes = await client.query('SELECT * FROM challans WHERE id = $1 FOR UPDATE', [id]);
     if (challanRes.rows.length === 0) {
@@ -337,8 +341,10 @@ export async function confirmChallan(id: string, userId: string): Promise<Challa
       [id]
     );
 
-    return findById(id);
+    return id;
   });
+
+  return findById(id);
 }
 
 /**
@@ -346,7 +352,7 @@ export async function confirmChallan(id: string, userId: string): Promise<Challa
  * If the challan is CONFIRMED, this refunds the stock and logs IN movements.
  */
 export async function cancelChallan(id: string, userId: string): Promise<Challan> {
-  return withTransaction(async (client) => {
+  await withTransaction(async (client) => {
     // 1. Check current status
     const challanRes = await client.query('SELECT * FROM challans WHERE id = $1 FOR UPDATE', [id]);
     if (challanRes.rows.length === 0) {
@@ -389,7 +395,8 @@ export async function cancelChallan(id: string, userId: string): Promise<Challan
       "UPDATE challans SET status = 'CANCELLED', updated_at = NOW() WHERE id = $1",
       [id]
     );
-
-    return findById(id);
+    return id;
   });
+
+  return findById(id);
 }
