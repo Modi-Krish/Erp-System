@@ -8,7 +8,7 @@ import { Modal } from '../components/common/Modal';
 import { Pagination } from '../components/common/Pagination';
 import { Toast } from '../components/common/Toast';
 import { Link } from 'react-router-dom';
-import { Plus, Search, Eye, Trash2, Save, X, FileText, CheckCircle2, XCircle, ShoppingCart } from 'lucide-react';
+import { Plus, Search, Eye, Trash2, FileText, CheckCircle2, ShoppingCart } from 'lucide-react';
 
 interface ChallanItemInput {
   product_id: string;
@@ -180,38 +180,38 @@ export const Challans: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#1C1B1F] tracking-tight">
+          <h1 className="text-2xl font-extrabold text-[var(--ln-text-primary)] tracking-tight">
             Sales Challans
           </h1>
-          <p className="text-xs text-[#49454F] mt-1 font-medium">
-            Create sales documents, manage draft challans, and trigger stock deduction on confirmation
+          <p className="text-sm text-[var(--ln-text-secondary)] mt-1">
+            Create sales documents, manage drafts, and trigger stock deduction
           </p>
         </div>
 
         {canEdit && (
           <Button variant="filled" icon={Plus} onClick={handleOpenCreateModal}>
-            Create Sales Challan
+            Create Challan
           </Button>
         )}
       </div>
 
       {/* Filter Bar */}
-      <div className="p-4 rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 flex flex-col md:flex-row gap-3 shadow-xs">
+      <div className="flex flex-col md:flex-row md:items-center gap-3">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-[#49454F]" />
+          <Search className="w-4 h-4 absolute left-3 top-2.5 text-[var(--ln-text-secondary)]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by challan number, customer, business name..."
-            className="w-full pl-10 pr-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] placeholder-[#49454F]/60 text-xs focus:outline-none transition-colors"
+            placeholder="Search by challan number, customer..."
+            className="w-full pl-9 pr-4 py-2 bg-white border border-[var(--ln-border)] rounded-lg text-sm text-[var(--ln-text-primary)] focus:outline-none focus:border-[var(--ln-accent)] shadow-sm transition-all"
           />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] text-xs focus:outline-none"
+          className="px-3 py-2 bg-white border border-[var(--ln-border)] rounded-lg text-sm text-[var(--ln-text-primary)] focus:outline-none focus:border-[var(--ln-accent)] shadow-sm"
         >
           <option value="">All Statuses</option>
           <option value="DRAFT">Draft</option>
@@ -221,10 +221,10 @@ export const Challans: React.FC = () => {
       </div>
 
       {/* Challans Table */}
-      <div className="rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 overflow-hidden shadow-sm">
+      <div className="ln-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-[#1C1B1F]">
-            <thead className="bg-[#ECE6F0] border-b border-[#79747E]/20 text-[#49454F] font-bold uppercase tracking-wider">
+          <table className="w-full text-left text-sm text-[var(--ln-text-primary)]">
+            <thead className="bg-gray-50/50 border-b border-[var(--ln-border)] text-xs text-[var(--ln-text-secondary)] uppercase font-semibold">
               <tr>
                 <th className="px-6 py-4">Challan Number</th>
                 <th className="px-6 py-4">Customer</th>
@@ -235,33 +235,37 @@ export const Challans: React.FC = () => {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#79747E]/10">
+            <tbody className="divide-y divide-[var(--ln-border)]">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-[#49454F]">
-                    Loading sales challans...
+                  <td colSpan={6} className="px-6 py-12 text-center text-[var(--ln-text-secondary)]">
+                    <div className="flex justify-center">
+                      <div className="w-6 h-6 border-2 border-[var(--ln-accent)] border-t-transparent rounded-full animate-spin" />
+                    </div>
                   </td>
                 </tr>
               ) : challans.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-[#49454F]">
+                  <td colSpan={6} className="px-6 py-12 text-center text-[var(--ln-text-secondary)]">
                     No sales challans found.
                   </td>
                 </tr>
               ) : (
                 challans.map((c) => (
-                  <tr key={c.id} className="hover:bg-[#E8DEF8]/40 transition-colors">
-                    <td className="px-6 py-4 font-bold text-[#1C1B1F] flex items-center">
-                      <FileText className="w-3.5 h-3.5 mr-2 text-[#6750A4]" />
-                      {c.challan_number}
+                  <tr key={c.id} className="hover:bg-gray-50/50 transition-colors">
+                    <td className="px-6 py-4">
+                      <Link to="#" onClick={(e) => { e.preventDefault(); handleViewDetail(c.id); }} className="font-semibold text-[var(--ln-accent)] hover:underline flex items-center">
+                        <FileText className="w-4 h-4 mr-1.5" />
+                        {c.challan_number}
+                      </Link>
                     </td>
 
                     <td className="px-6 py-4">
-                      <p className="font-bold text-[#1C1B1F]">{c.customer_name}</p>
-                      <p className="text-[11px] text-[#49454F]">{c.customer_business_name}</p>
+                      <p className="font-semibold text-[var(--ln-text-primary)]">{c.customer_name}</p>
+                      <p className="text-xs text-[var(--ln-text-secondary)] mt-0.5">{c.customer_business_name}</p>
                     </td>
 
-                    <td className="px-6 py-4 font-bold text-[#1C1B1F]">
+                    <td className="px-6 py-4 font-semibold">
                       {c.total_quantity} items
                     </td>
 
@@ -279,26 +283,26 @@ export const Challans: React.FC = () => {
                       </Badge>
                     </td>
 
-                    <td className="px-6 py-4 text-[#49454F]">
+                    <td className="px-6 py-4 text-[var(--ln-text-secondary)]">
                       {new Date(c.created_at).toLocaleDateString()}
                     </td>
 
                     <td className="px-6 py-4 text-right space-x-2">
                       <button
                         onClick={() => handleViewDetail(c.id)}
-                        className="p-2 rounded-full bg-[#E8DEF8] text-[#1D192B] hover:bg-[#6750A4]/20 active:scale-95 transition-all inline-flex items-center space-x-1"
+                        className="p-2 rounded-md text-[var(--ln-text-secondary)] hover:bg-gray-100 transition-all inline-flex items-center space-x-1"
                         title="View Details"
                       >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span className="font-bold text-[11px]">View</span>
+                        <Eye className="w-4 h-4" />
+                        <span className="font-medium text-xs">View</span>
                       </button>
                       <Link
                         to={`/challans/${c.id}/print`}
                         target="_blank"
-                        className="p-2 rounded-full bg-[#E8DEF8] text-[#1D192B] hover:bg-[#6750A4]/20 active:scale-95 transition-all inline-flex items-center space-x-1"
+                        className="p-2 rounded-md text-[var(--ln-text-secondary)] hover:bg-gray-100 transition-all inline-flex items-center space-x-1"
                         title="Print Invoice"
                       >
-                        <span className="font-bold text-[11px]">Print</span>
+                        <span className="font-medium text-xs">Print</span>
                       </Link>
                     </td>
                   </tr>
@@ -308,7 +312,9 @@ export const Challans: React.FC = () => {
           </table>
         </div>
 
-        <Pagination pagination={pagination} onPageChange={(p) => fetchChallans(p)} />
+        <div className="p-4 border-t border-[var(--ln-border)] bg-gray-50/30">
+          <Pagination pagination={pagination} onPageChange={(p) => fetchChallans(p)} />
+        </div>
       </div>
 
       {/* Create Challan Modal */}
@@ -319,19 +325,19 @@ export const Challans: React.FC = () => {
         maxWidth="2xl"
       >
         {formError && (
-          <div className="p-3 rounded-2xl bg-[#FCE8E6] border border-[#EA4335]/30 text-[#C5221F] text-xs font-semibold">
+          <div className="p-3 rounded-lg bg-[var(--ln-danger-bg)] border border-[var(--ln-danger)]/30 text-[var(--ln-danger)] text-sm mb-4">
             {formError}
           </div>
         )}
 
-        <form onSubmit={handleCreateSubmit} className="space-y-4 text-xs">
+        <form onSubmit={handleCreateSubmit} className="space-y-5">
           <div>
-            <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Select Customer *</label>
+            <label className="block text-sm font-medium text-[var(--ln-text-primary)] mb-1">Select Customer *</label>
             <select
               required
               value={selectedCustomerId}
               onChange={(e) => setSelectedCustomerId(e.target.value)}
-              className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
+              className="w-full px-3 py-2 ln-input text-sm"
             >
               {customers.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -343,13 +349,13 @@ export const Challans: React.FC = () => {
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="font-semibold text-[#49454F] uppercase tracking-wider">Add Products *</label>
+              <label className="text-sm font-medium text-[var(--ln-text-primary)]">Add Products *</label>
               <button
                 type="button"
                 onClick={handleAddItemRow}
-                className="text-[#6750A4] hover:text-[#21005D] font-bold text-xs flex items-center space-x-1"
+                className="text-[var(--ln-accent)] hover:text-[var(--ln-accent-hover)] font-semibold text-xs flex items-center space-x-1"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-4 h-4" />
                 <span>Add Item Row</span>
               </button>
             </div>
@@ -362,13 +368,13 @@ export const Challans: React.FC = () => {
               return (
                 <div
                   key={index}
-                  className="p-3.5 rounded-2xl bg-[#E7E0EC]/60 border border-[#79747E]/20 flex flex-col sm:flex-row items-center gap-3"
+                  className="p-3 rounded-xl bg-gray-50 border border-[var(--ln-border)] flex flex-col sm:flex-row items-center gap-3"
                 >
                   <div className="flex-1 w-full">
                     <select
                       value={row.product_id}
                       onChange={(e) => handleItemChange(index, 'product_id', e.target.value)}
-                      className="w-full px-3 py-2 rounded-t-lg rounded-b-none bg-[#ECE6F0] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] text-xs focus:outline-none"
+                      className="w-full px-3 py-2 ln-input text-sm"
                     >
                       {products.map((p) => (
                         <option key={p.id} value={p.id}>
@@ -387,11 +393,11 @@ export const Challans: React.FC = () => {
                       onChange={(e) =>
                         handleItemChange(index, 'quantity', parseInt(e.target.value) || 1)
                       }
-                      className="w-full px-3 py-2 rounded-t-lg rounded-b-none bg-[#ECE6F0] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] text-xs text-center focus:outline-none font-bold"
+                      className="w-full px-3 py-2 ln-input text-sm text-center font-semibold"
                     />
                   </div>
 
-                  <div className="w-28 text-right font-extrabold text-[#1C1B1F] text-xs">
+                  <div className="w-28 text-right font-bold text-[var(--ln-text-primary)] text-sm">
                     ₹{subtotal.toLocaleString('en-IN')}
                   </div>
 
@@ -399,7 +405,7 @@ export const Challans: React.FC = () => {
                     type="button"
                     onClick={() => handleRemoveItemRow(index)}
                     disabled={itemRows.length <= 1}
-                    className="p-1.5 rounded-full text-[#49454F] hover:bg-[#FCE8E6] hover:text-[#C5221F] disabled:opacity-30 transition-colors"
+                    className="p-1.5 rounded-lg text-[var(--ln-text-secondary)] hover:bg-[var(--ln-danger-bg)] hover:text-[var(--ln-danger)] disabled:opacity-30 transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -408,12 +414,12 @@ export const Challans: React.FC = () => {
             })}
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#E8DEF8] border border-[#79747E]/10 flex items-center justify-between text-xs">
-            <span className="font-bold text-[#1D192B]">Total Quantity:</span>
-            <span className="text-base font-extrabold text-[#6750A4]">{totalItemQty} items</span>
+          <div className="p-4 rounded-xl bg-[var(--ln-accent-light)] border border-[var(--ln-border)] flex items-center justify-between text-sm">
+            <span className="font-semibold text-[var(--ln-text-primary)]">Total Quantity:</span>
+            <span className="text-base font-bold text-[var(--ln-accent)]">{totalItemQty} items</span>
           </div>
 
-          <div className="pt-4 flex justify-end space-x-3">
+          <div className="pt-4 flex justify-end space-x-3 mt-6 border-t border-[var(--ln-border)]">
             <Button type="button" variant="text" onClick={() => setIsCreateModalOpen(false)}>
               Cancel
             </Button>
@@ -424,7 +430,7 @@ export const Challans: React.FC = () => {
         </form>
       </Modal>
 
-      {/* Challan Details & Confirmation Modal */}
+      {/* Challan Details Modal */}
       {selectedChallan && (
         <Modal
           isOpen={isDetailModalOpen}
@@ -432,80 +438,61 @@ export const Challans: React.FC = () => {
           title={`Challan ${selectedChallan.challan_number}`}
           maxWidth="2xl"
         >
-          <div className="space-y-6 text-xs">
-            {/* Top Details Card */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-2xl bg-[#F3EDF7] border border-[#79747E]/20">
+          <div className="space-y-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-gray-50 border border-[var(--ln-border)]">
               <div>
-                <p className="text-[#49454F] font-bold uppercase text-[10px]">Customer</p>
-                <p className="font-bold text-[#1C1B1F] mt-0.5">{selectedChallan.customer_name}</p>
-                <p className="text-[11px] text-[#49454F]">{selectedChallan.customer_business_name}</p>
+                <p className="text-[var(--ln-text-secondary)] font-semibold uppercase text-[10px]">Customer</p>
+                <p className="font-semibold text-[var(--ln-text-primary)] mt-0.5">{selectedChallan.customer_name}</p>
+                <p className="text-[11px] text-[var(--ln-text-secondary)]">{selectedChallan.customer_business_name}</p>
               </div>
-
               <div>
-                <p className="text-[#49454F] font-bold uppercase text-[10px]">Status</p>
+                <p className="text-[var(--ln-text-secondary)] font-semibold uppercase text-[10px]">Status</p>
                 <div className="mt-1">
-                  <Badge
-                    variant={
-                      selectedChallan.status === 'CONFIRMED'
-                        ? 'emerald'
-                        : selectedChallan.status === 'DRAFT'
-                        ? 'amber'
-                        : 'rose'
-                    }
-                  >
+                  <Badge variant={selectedChallan.status === 'CONFIRMED' ? 'emerald' : selectedChallan.status === 'DRAFT' ? 'amber' : 'rose'}>
                     {selectedChallan.status}
                   </Badge>
                 </div>
               </div>
-
               <div>
-                <p className="text-[#49454F] font-bold uppercase text-[10px]">Created By</p>
-                <p className="font-bold text-[#1C1B1F] mt-0.5">{selectedChallan.created_by_name}</p>
+                <p className="text-[var(--ln-text-secondary)] font-semibold uppercase text-[10px]">Created By</p>
+                <p className="font-semibold text-[var(--ln-text-primary)] mt-0.5">{selectedChallan.created_by_name}</p>
               </div>
-
               <div>
-                <p className="text-[#49454F] font-bold uppercase text-[10px]">Created Date</p>
-                <p className="font-bold text-[#1C1B1F] mt-0.5">
+                <p className="text-[var(--ln-text-secondary)] font-semibold uppercase text-[10px]">Created Date</p>
+                <p className="font-semibold text-[var(--ln-text-primary)] mt-0.5">
                   {new Date(selectedChallan.created_at).toLocaleDateString()}
                 </p>
               </div>
             </div>
 
-            {/* Product Snapshots Table */}
             <div>
-              <h4 className="font-bold text-[#1C1B1F] mb-2 flex items-center space-x-1.5">
-                <ShoppingCart className="w-4 h-4 text-[#6750A4]" />
-                <span>Frozen Product Snapshots</span>
+              <h4 className="font-semibold text-[var(--ln-text-primary)] mb-3 flex items-center space-x-2 text-sm">
+                <ShoppingCart className="w-4 h-4 text-[var(--ln-accent)]" />
+                <span>Product Snapshots</span>
               </h4>
 
-              <div className="border border-[#79747E]/20 rounded-2xl overflow-hidden bg-[#FFFBFE]">
-                <table className="w-full text-left text-xs text-[#1C1B1F]">
-                  <thead className="bg-[#ECE6F0] border-b border-[#79747E]/20 text-[#49454F] font-bold uppercase">
+              <div className="border border-[var(--ln-border)] rounded-xl overflow-hidden bg-white">
+                <table className="w-full text-left text-sm text-[var(--ln-text-primary)]">
+                  <thead className="bg-gray-50/50 border-b border-[var(--ln-border)] text-xs text-[var(--ln-text-secondary)] uppercase font-semibold">
                     <tr>
-                      <th className="p-3">Product (Snapshot)</th>
+                      <th className="p-3">Product</th>
                       <th className="p-3">SKU</th>
-                      <th className="p-3">Price (Frozen)</th>
+                      <th className="p-3">Price</th>
                       <th className="p-3">Quantity</th>
                       <th className="p-3 text-right">Subtotal</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#79747E]/10">
+                  <tbody className="divide-y divide-[var(--ln-border)]">
                     {selectedChallan.items?.map((item) => {
                       const price = Number(item.unit_price_snapshot);
                       const sub = price * item.quantity;
                       return (
                         <tr key={item.id}>
-                          <td className="p-3 font-bold text-[#1C1B1F]">
-                            {item.product_name_snapshot}
-                          </td>
-                          <td className="p-3 font-mono text-[#49454F]">{item.sku_snapshot}</td>
-                          <td className="p-3 font-bold text-[#1C1B1F]">
-                            ₹{price.toLocaleString('en-IN')}
-                          </td>
-                          <td className="p-3 font-extrabold text-[#6750A4]">{item.quantity}</td>
-                          <td className="p-3 text-right font-extrabold text-[#1C1B1F]">
-                            ₹{sub.toLocaleString('en-IN')}
-                          </td>
+                          <td className="p-3 font-semibold text-[var(--ln-text-primary)]">{item.product_name_snapshot}</td>
+                          <td className="p-3 font-mono text-[var(--ln-text-secondary)] text-xs">{item.sku_snapshot}</td>
+                          <td className="p-3 font-semibold text-[var(--ln-text-primary)]">₹{price.toLocaleString('en-IN')}</td>
+                          <td className="p-3 font-bold text-[var(--ln-accent)]">{item.quantity}</td>
+                          <td className="p-3 text-right font-bold text-[var(--ln-text-primary)]">₹{sub.toLocaleString('en-IN')}</td>
                         </tr>
                       );
                     })}
@@ -514,9 +501,8 @@ export const Challans: React.FC = () => {
               </div>
             </div>
 
-            {/* Actions Bar */}
-            <div className="pt-4 border-t border-[#79747E]/20 flex items-center justify-between">
-              <span className="text-xs font-medium text-[#49454F]">
+            <div className="pt-4 border-t border-[var(--ln-border)] flex items-center justify-between">
+              <span className="text-xs font-medium text-[var(--ln-text-secondary)]">
                 {selectedChallan.status === 'CONFIRMED'
                   ? '✓ Inventory reduced on confirmation'
                   : selectedChallan.status === 'DRAFT'
@@ -532,20 +518,17 @@ export const Challans: React.FC = () => {
                       variant="outlined"
                       disabled={actionLoading}
                       onClick={() => handleCancelChallan(selectedChallan.id)}
-                      className="!border-[#C5221F] !text-[#C5221F] hover:!bg-[#FCE8E6]"
                     >
-                      Cancel Challan
+                      Cancel
                     </Button>
-
                     <Button
                       type="button"
                       variant="filled"
                       disabled={actionLoading}
                       onClick={() => handleConfirmChallan(selectedChallan.id)}
                       icon={CheckCircle2}
-                      className="!bg-[#137333] hover:!bg-[#137333]/90"
                     >
-                      {actionLoading ? 'Processing...' : 'Confirm Challan'}
+                      {actionLoading ? 'Processing...' : 'Confirm'}
                     </Button>
                   </>
                 )}

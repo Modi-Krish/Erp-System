@@ -1,167 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @layer base {
   :root {
-    --font-roboto: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     
-    /* Material You (MD3) Purple/Violet Tonal Palette */
-    --md-background: #FFFBFE;
-    --md-on-background: #1C1B1F;
-    --md-primary: #6750A4;
-    --md-on-primary: #FFFFFF;
-    --md-primary-container: #EADDFF;
-    --md-on-primary-container: #21005D;
-    --md-secondary-container: #E8DEF8;
-    --md-on-secondary-container: #1D192B;
-    --md-tertiary: #7D5260;
-    --md-on-tertiary: #FFFFFF;
-    --md-tertiary-container: #FFD8E4;
-    --md-on-tertiary-container: #31111D;
-    --md-surface-container: #F3EDF7;
-    --md-surface-container-high: #ECE6F0;
-    --md-surface-container-low: #E7E0EC;
-    --md-outline: #79747E;
-    --md-on-surface-variant: #49454F;
-    --md-shadow: rgba(0, 0, 0, 0.08);
+    /* LeadNest Inspired Palette */
+    --ln-background: #F5F4EF;
+    --ln-surface: #FFFFFF;
+    --ln-sidebar: #1A1A2E;
+    --ln-on-sidebar: #E8E8E8;
+    
+    --ln-text-primary: #1A1A2E;
+    --ln-text-secondary: #6B7280;
+    
+    --ln-accent: #2D2D6B;
+    --ln-accent-hover: #3D3D82;
+    --ln-accent-light: #F0F0F8;
+    
+    --ln-border: #E5E7EB;
+    
+    /* Semantic Colors */
+    --ln-success: #10B981;
+    --ln-success-bg: #D1FAE5;
+    
+    --ln-warning: #F59E0B;
+    --ln-warning-bg: #FEF3C7;
+    
+    --ln-danger: #EF4444;
+    --ln-danger-bg: #FEE2E2;
+    
+    --ln-info: #3B82F6;
+    --ln-info-bg: #DBEAFE;
 
-    /* MD3 Easing Curves */
-    --md-easing: cubic-bezier(0.2, 0, 0, 1);
-    --md-spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ln-easing: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   body {
-    font-family: var(--font-roboto);
-    background-color: var(--md-background);
-    color: var(--md-on-background);
+    font-family: var(--font-inter);
+    background-color: var(--ln-background);
+    color: var(--ln-text-primary);
     -webkit-font-smoothing: antialiased;
   }
 }
 
-/* Material Design 3 Custom Utility Classes */
+/* Custom Utilities for LeadNest Theme */
+@layer components {
+  .ln-card {
+    background-color: var(--ln-surface);
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--ln-border);
+    transition: all 200ms var(--ln-easing);
+  }
 
-/* MD3 Signature Filled Input Style */
-.md3-input-filled {
-  background-color: var(--md-surface-container-low);
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  border-bottom-left-radius: 0px;
-  border-bottom-right-radius: 0px;
-  border-bottom: 2px solid var(--md-outline);
-  color: var(--md-on-background);
-  transition: border-color 200ms var(--md-easing), background-color 200ms var(--md-easing);
+  .ln-card-interactive {
+    background-color: var(--ln-surface);
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--ln-border);
+    transition: all 200ms var(--ln-easing);
+  }
+
+  .ln-card-interactive:hover {
+    box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .ln-input {
+    background-color: #FFFFFF;
+    border: 1px solid var(--ln-border);
+    border-radius: 8px;
+    color: var(--ln-text-primary);
+    transition: border-color 200ms var(--ln-easing), box-shadow 200ms var(--ln-easing);
+  }
+
+  .ln-input:focus {
+    outline: none;
+    border-color: var(--ln-accent);
+    box-shadow: 0 0 0 3px rgba(45, 45, 107, 0.1);
+  }
 }
 
-.md3-input-filled:focus {
-  outline: none;
-  border-bottom-color: var(--md-primary);
-  background-color: var(--md-surface-container-high);
-}
-
-/* MD3 Pill Buttons & Chips */
-.md3-pill {
-  border-radius: 9999px;
-  transition: all 300ms var(--md-easing);
-}
-
-/* MD3 Surface Cards */
-.md3-card {
-  background-color: var(--md-surface-container);
-  border-radius: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  transition: all 300ms var(--md-easing);
-}
-
-.md3-card-interactive {
-  background-color: var(--md-surface-container);
-  border-radius: 24px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  transition: all 300ms var(--md-easing);
-}
-
-.md3-card-interactive:hover {
-  box-shadow: 0 8px 16px -2px rgba(103, 80, 164, 0.12), 0 4px 8px -2px rgba(0, 0, 0, 0.06);
-  transform: translateY(-2px) scale(1.01);
-}
-
-/* MD3 Modal Dialog */
-.md3-dialog {
-  background-color: var(--md-surface-container-high);
-  border-radius: 28px;
-  box-shadow: 0 25px 50px -12px rgba(103, 80, 164, 0.25), 0 12px 24px -8px rgba(0, 0, 0, 0.12);
-}
-
-/* Enhanced Material You Popup Animations */
+/* Animations */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes backdropFade {
-  from {
-    opacity: 0;
-    backdrop-filter: blur(0px);
-  }
-  to {
-    opacity: 1;
-    backdrop-filter: blur(8px);
-  }
-}
-
-@keyframes popupSpring {
-  0% {
-    opacity: 0;
-    transform: scale(0.88) translateY(24px);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1.02) translateY(-4px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes toastBounce {
-  0% {
-    opacity: 0;
-    transform: translateY(40px) scale(0.85);
-  }
-  75% {
-    opacity: 1;
-    transform: translateY(-6px) scale(1.02);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(103, 80, 164, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 0 12px rgba(103, 80, 164, 0);
-  }
+@keyframes slideInRight {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
 }
 
 .animate-fadeIn {
-  animation: fadeIn 300ms var(--md-easing) forwards;
+  animation: fadeIn 300ms var(--ln-easing) forwards;
 }
 
-.animate-backdrop {
-  animation: backdropFade 300ms var(--md-easing) forwards;
-}
-
-.animate-popupSpring {
-  animation: popupSpring 400ms var(--md-spring-easing) forwards;
-}
-
-.animate-toastBounce {
-  animation: toastBounce 400ms var(--md-spring-easing) forwards;
-}
-
-.animate-pulseGlow {
-  animation: pulseGlow 2s infinite ease-in-out;
+.animate-slideInRight {
+  animation: slideInRight 300ms var(--ln-easing) forwards;
 }

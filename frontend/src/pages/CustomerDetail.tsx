@@ -60,30 +60,43 @@ export const CustomerDetail: React.FC = () => {
     }
   };
 
+  const getBadgeVariant = (status: string) => {
+    switch (status) {
+      case 'ACTIVE': return 'new-lead';
+      case 'LEAD': return 'returning';
+      case 'INACTIVE': return 'rose';
+      default: return 'secondary';
+    }
+  };
+
   if (loading) {
-    return <div className="p-8 text-center text-[#49454F]">Loading customer profile...</div>;
+    return (
+      <div className="flex justify-center py-12">
+        <div className="w-8 h-8 border-4 border-[var(--ln-accent)] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
   }
 
   if (!customer) {
-    return <div className="p-8 text-center text-[#EA4335]">Customer not found</div>;
+    return <div className="p-8 text-center text-[var(--ln-danger)]">Customer not found</div>;
   }
 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Header */}
       <div className="flex items-center space-x-4">
-        <Link to="/customers" className="p-2 rounded-full hover:bg-[#E8DEF8] transition-colors text-[#49454F]">
+        <Link to="/customers" className="p-2 rounded-lg hover:bg-white/50 transition-colors text-[var(--ln-text-secondary)]">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
-          <h1 className="text-2xl font-extrabold text-[#1C1B1F] tracking-tight flex items-center">
+          <h1 className="text-2xl font-bold text-[var(--ln-text-primary)] tracking-tight flex items-center">
             {customer.name}
-            <Badge variant={customer.status === 'ACTIVE' ? 'emerald' : customer.status === 'LEAD' ? 'amber' : 'rose'} className="ml-3">
+            <Badge variant={getBadgeVariant(customer.status)} className="ml-3">
               {customer.status}
             </Badge>
           </h1>
-          <p className="text-xs text-[#49454F] mt-1 font-medium flex items-center">
-            <Building2 className="w-3.5 h-3.5 mr-1.5" />
+          <p className="text-sm text-[var(--ln-text-secondary)] mt-1 flex items-center">
+            <Building2 className="w-4 h-4 mr-1.5" />
             {customer.business_name} • {customer.customer_type}
           </p>
         </div>
@@ -92,38 +105,38 @@ export const CustomerDetail: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Details */}
         <div className="lg:col-span-1 space-y-6">
-          <div className="p-6 rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 shadow-sm space-y-4">
-            <h3 className="font-bold text-[#1C1B1F] text-sm uppercase tracking-wider mb-2">Contact Information</h3>
+          <div className="ln-card p-6 space-y-5">
+            <h3 className="font-semibold text-[var(--ln-text-primary)] text-sm uppercase tracking-wider">Contact Information</h3>
             
-            <div className="flex items-center text-sm text-[#49454F]">
-              <Phone className="w-4 h-4 mr-3 text-[#6750A4]" />
+            <div className="flex items-center text-sm text-[var(--ln-text-secondary)]">
+              <Phone className="w-4 h-4 mr-3 text-[var(--ln-info)]" />
               {customer.mobile}
             </div>
             
-            <div className="flex items-center text-sm text-[#49454F]">
-              <Mail className="w-4 h-4 mr-3 text-[#6750A4]" />
+            <div className="flex items-center text-sm text-[var(--ln-text-secondary)]">
+              <Mail className="w-4 h-4 mr-3 text-[var(--ln-info)]" />
               {customer.email || 'No email provided'}
             </div>
             
-            <div className="flex items-start text-sm text-[#49454F]">
-              <FileText className="w-4 h-4 mr-3 text-[#6750A4] mt-0.5" />
+            <div className="flex items-start text-sm text-[var(--ln-text-secondary)]">
+              <FileText className="w-4 h-4 mr-3 text-[var(--ln-info)] mt-0.5" />
               <div>
-                <p className="font-medium text-[#1C1B1F]">Address</p>
+                <p className="font-medium text-[var(--ln-text-primary)]">Address</p>
                 <p className="mt-0.5 leading-relaxed">{customer.address}</p>
               </div>
             </div>
 
             {customer.gst_number && (
-              <div className="pt-2 border-t border-[#79747E]/20">
-                <p className="text-[10px] uppercase font-bold text-[#49454F]">GST Number</p>
-                <p className="font-mono text-sm text-[#1C1B1F] mt-0.5">{customer.gst_number}</p>
+              <div className="pt-4 border-t border-[var(--ln-border)]">
+                <p className="text-[11px] uppercase font-bold text-[var(--ln-text-secondary)]">GST Number</p>
+                <p className="font-mono text-sm text-[var(--ln-text-primary)] mt-1">{customer.gst_number}</p>
               </div>
             )}
             
             {customer.follow_up_date && (
-              <div className="pt-2 border-t border-[#79747E]/20">
-                <p className="text-[10px] uppercase font-bold text-[#49454F]">Next Follow-up</p>
-                <p className="flex items-center text-sm font-bold text-[#B06000] mt-0.5">
+              <div className="pt-4 border-t border-[var(--ln-border)]">
+                <p className="text-[11px] uppercase font-bold text-[var(--ln-text-secondary)]">Next Follow-up</p>
+                <p className="flex items-center text-sm font-semibold text-[var(--ln-warning)] mt-1">
                   <Calendar className="w-4 h-4 mr-1.5" />
                   {new Date(customer.follow_up_date).toLocaleDateString()}
                 </p>
@@ -132,15 +145,15 @@ export const CustomerDetail: React.FC = () => {
           </div>
 
           {/* Notes Section */}
-          <div className="p-6 rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 shadow-sm flex flex-col">
-            <h3 className="font-bold text-[#1C1B1F] text-sm uppercase tracking-wider mb-3">CRM Notes</h3>
+          <div className="ln-card p-6 flex flex-col">
+            <h3 className="font-semibold text-[var(--ln-text-primary)] text-sm uppercase tracking-wider mb-4">CRM Notes</h3>
             <textarea
               rows={4}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Add follow-up notes, preferences, or deal status here..."
               disabled={!canEdit}
-              className="w-full p-3 rounded-xl bg-[#E7E0EC] border-none focus:ring-2 focus:ring-[#6750A4] text-sm text-[#1C1B1F] resize-none mb-3"
+              className="w-full p-3 rounded-lg bg-gray-50 border border-[var(--ln-border)] focus:border-[var(--ln-accent)] focus:ring-1 focus:ring-[var(--ln-accent)] text-sm text-[var(--ln-text-primary)] resize-none mb-4 outline-none transition-all"
             />
             {canEdit && (
               <div className="flex justify-end">
@@ -154,24 +167,24 @@ export const CustomerDetail: React.FC = () => {
 
         {/* Right Column: Challans */}
         <div className="lg:col-span-2">
-          <div className="p-6 rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 shadow-sm h-full">
-            <h3 className="font-bold text-[#1C1B1F] text-sm uppercase tracking-wider mb-4">Sales History</h3>
+          <div className="ln-card p-6 h-full flex flex-col">
+            <h3 className="font-semibold text-[var(--ln-text-primary)] text-sm uppercase tracking-wider mb-4">Sales History</h3>
             
             {challans.length === 0 ? (
-              <div className="text-center py-12 text-[#49454F] bg-[#E8DEF8]/30 rounded-2xl border border-dashed border-[#79747E]/30">
-                <Package className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                <p className="text-sm font-medium">No sales challans found for this customer.</p>
+              <div className="text-center py-12 flex-1 flex flex-col justify-center text-[var(--ln-text-secondary)]">
+                <Package className="w-10 h-10 mx-auto mb-3 opacity-30" />
+                <p className="text-sm">No sales challans found for this customer.</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {challans.map(challan => (
-                  <div key={challan.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-[#ECE6F0] rounded-xl hover:bg-[#E8DEF8] transition-colors">
+                  <div key={challan.id} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-gray-50 border border-[var(--ln-border)] rounded-xl hover:bg-white transition-colors">
                     <div>
-                      <Link to="/challans" className="font-bold text-[#6750A4] hover:underline text-sm flex items-center">
+                      <Link to="/challans" className="font-semibold text-[var(--ln-accent)] hover:underline text-sm flex items-center">
                         <FileText className="w-4 h-4 mr-1.5" />
                         {challan.challan_number}
                       </Link>
-                      <p className="text-xs text-[#49454F] mt-1">
+                      <p className="text-xs text-[var(--ln-text-secondary)] mt-1">
                         {new Date(challan.created_at).toLocaleDateString()} • {challan.total_quantity} items
                       </p>
                     </div>
@@ -183,7 +196,7 @@ export const CustomerDetail: React.FC = () => {
                       <Link 
                         to={`/challans/${challan.id}/print`}
                         target="_blank"
-                        className="text-xs font-bold text-[#6750A4] bg-[#E8DEF8] px-3 py-1.5 rounded-full hover:bg-[#6750A4] hover:text-white transition-colors"
+                        className="text-xs font-semibold text-[var(--ln-accent)] bg-[var(--ln-accent-light)] px-3 py-1.5 rounded-lg hover:bg-[var(--ln-accent)] hover:text-white transition-colors"
                       >
                         PDF
                       </Link>

@@ -1,24 +1,49 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Navbar } from './Navbar';
-import { BottomNav } from './BottomNav';
+import { Sidebar } from './Sidebar';
+import { TopBar } from './TopBar';
+import { Toast } from '../common/Toast';
 
 export const AppLayout: React.FC = () => {
-  return (
-    <div className="min-h-screen bg-[#FFFBFE] text-[#1C1B1F] flex flex-col relative overflow-x-hidden">
-      {/* Decorative Organic Blur Shapes (Material You Ambient Depth) */}
-      <div className="fixed top-10 right-10 w-96 h-96 bg-[#6750A4]/10 rounded-full blur-3xl pointer-events-none z-0" />
-      <div className="fixed bottom-10 left-10 w-80 h-80 bg-[#7D5260]/10 rounded-full blur-3xl pointer-events-none z-0" />
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [showMockNotice, setShowMockNotice] = useState(false);
 
-      <div className="flex-1 flex flex-col min-w-0 z-10">
-        <Navbar />
-        <main className="flex-1 p-4 sm:p-6 md:p-8 pb-28 max-w-7xl w-full mx-auto animate-fadeIn">
-          <Outlet />
+  useEffect(() => {
+    const hasShown = sessionStorage.getItem('mockDataNoticeShownV2');
+    if (!hasShown) {
+      setShowMockNotice(true);
+      sessionStorage.setItem('mockDataNoticeShownV2', 'true');
+      const timer = setTimeout(() => {
+        setShowMockNotice(false);
+      }, 10000); // 10 seconds
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  return (
+    <div className="flex h-screen bg-[var(--ln-background)] text-[var(--ln-text-primary)] overflow-hidden font-sans">
+      
+      {/* Sidebar for navigation */}
+      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <TopBar onMenuClick={() => setIsSidebarOpen(true)} />
+        
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 animate-fadeIn">
+          <div className="max-w-[1400px] mx-auto w-full pb-20">
+            <Outlet />
+          </div>
         </main>
       </div>
 
-      {/* Floating Material You Pill Navigation Dock */}
-      <BottomNav />
+      {showMockNotice && (
+        <Toast
+          type="info"
+          message="Note: All existing data is mock data, so do not rely on it."
+          onClose={() => setShowMockNotice(false)}
+        />
+      )}
     </div>
   );
 };

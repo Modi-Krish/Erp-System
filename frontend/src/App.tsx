@@ -10,6 +10,8 @@ import { Products } from './pages/Products';
 import { Inventory } from './pages/Inventory';
 import { Challans } from './pages/Challans';
 import { ChallanPrint } from './pages/ChallanPrint';
+import { Activity } from './pages/Activity';
+import { Settings } from './pages/Settings';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, isLoading } = useAuth();
@@ -51,6 +53,8 @@ export const App: React.FC = () => {
             <Route path="products" element={<Products />} />
             <Route path="inventory" element={<Inventory />} />
             <Route path="challans" element={<Challans />} />
+            <Route path="activity" element={<Activity />} />
+            <Route path="settings" element={<Settings />} />
           </Route>
 
           <Route

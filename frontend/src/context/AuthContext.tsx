@@ -52,6 +52,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(newUser);
       localStorage.setItem('erp_token', newToken);
       localStorage.setItem('erp_user', JSON.stringify(newUser));
+      
+      // Reset the mock data notice so it shows on every fresh login
+      sessionStorage.removeItem('mockDataNoticeShownV2');
     } else {
       throw new Error(res.data.error?.message || 'Login failed');
     }
@@ -62,6 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setToken(null);
     localStorage.removeItem('erp_token');
     localStorage.removeItem('erp_user');
+    sessionStorage.removeItem('mockDataNoticeShownV2');
   };
 
   const hasRole = (...roles: UserRole[]) => {

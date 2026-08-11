@@ -96,15 +96,29 @@ export const Inventory: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-extrabold text-[#1C1B1F] tracking-tight">
-            Inventory & Stock Movements
-          </h1>
-          <p className="text-xs text-[#49454F] mt-1 font-medium">
-            Complete audit trail of all Stock IN and Stock OUT operations
-          </p>
+      {/* Header & Filter Bar */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex-1 max-w-3xl flex flex-col sm:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 absolute left-3 top-2.5 text-[var(--ln-text-secondary)]" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search by product, SKU, reason, or user..."
+              className="w-full pl-9 pr-4 py-2 bg-white border border-[var(--ln-border)] rounded-lg text-sm text-[var(--ln-text-primary)] focus:outline-none focus:border-[var(--ln-accent)] shadow-sm transition-all"
+            />
+          </div>
+
+          <select
+            value={typeFilter}
+            onChange={(e) => setTypeFilter(e.target.value)}
+            className="px-3 py-2 bg-white border border-[var(--ln-border)] rounded-lg text-sm text-[var(--ln-text-primary)] focus:outline-none focus:border-[var(--ln-accent)] shadow-sm"
+          >
+            <option value="">All Types</option>
+            <option value="IN">Stock IN (+)</option>
+            <option value="OUT">Stock OUT (-)</option>
+          </select>
         </div>
 
         {canEdit && (
@@ -114,37 +128,13 @@ export const Inventory: React.FC = () => {
         )}
       </div>
 
-      {/* Filter Bar */}
-      <div className="p-4 rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 flex flex-col md:flex-row gap-3 shadow-xs">
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3.5 top-3.5 text-[#49454F]" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by product, SKU, reason, or user..."
-            className="w-full pl-10 pr-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] placeholder-[#49454F]/60 text-xs focus:outline-none transition-colors"
-          />
-        </div>
-
-        <select
-          value={typeFilter}
-          onChange={(e) => setTypeFilter(e.target.value)}
-          className="px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] text-xs focus:outline-none"
-        >
-          <option value="">All Movement Types</option>
-          <option value="IN">Stock IN (+)</option>
-          <option value="OUT">Stock OUT (-)</option>
-        </select>
-      </div>
-
       {/* Movement Table */}
-      <div className="rounded-[24px] bg-[#F3EDF7] border border-[#79747E]/20 overflow-hidden shadow-sm">
+      <div className="ln-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-[#1C1B1F]">
-            <thead className="bg-[#ECE6F0] border-b border-[#79747E]/20 text-[#49454F] font-bold uppercase tracking-wider">
+          <table className="w-full text-left text-sm text-[var(--ln-text-primary)]">
+            <thead className="bg-gray-50/50 border-b border-[var(--ln-border)] text-xs text-[var(--ln-text-secondary)] uppercase font-semibold">
               <tr>
-                <th className="px-6 py-4">Product / SKU</th>
+                <th className="px-6 py-4">Product Details</th>
                 <th className="px-6 py-4">Type</th>
                 <th className="px-6 py-4">Quantity</th>
                 <th className="px-6 py-4">Reason / Notes</th>
@@ -153,25 +143,27 @@ export const Inventory: React.FC = () => {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#79747E]/10">
+            <tbody className="divide-y divide-[var(--ln-border)]">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-[#49454F]">
-                    Loading stock movements...
+                  <td colSpan={6} className="px-6 py-12 text-center text-[var(--ln-text-secondary)]">
+                    <div className="flex justify-center">
+                      <div className="w-6 h-6 border-2 border-[var(--ln-accent)] border-t-transparent rounded-full animate-spin" />
+                    </div>
                   </td>
                 </tr>
               ) : movements.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-[#49454F]">
+                  <td colSpan={6} className="px-6 py-12 text-center text-[var(--ln-text-secondary)]">
                     No stock movements logged yet.
                   </td>
                 </tr>
               ) : (
                 movements.map((m) => (
-                  <tr key={m.id} className="hover:bg-[#E8DEF8]/40 transition-colors">
+                  <tr key={m.id} className="hover:bg-gray-50/50 transition-colors">
                     <td className="px-6 py-4">
-                      <p className="font-bold text-[#1C1B1F]">{m.product_name}</p>
-                      <p className="text-[11px] text-[#49454F] font-mono mt-0.5">
+                      <p className="font-semibold text-[var(--ln-text-primary)]">{m.product_name}</p>
+                      <p className="text-xs text-[var(--ln-text-secondary)] font-mono mt-0.5">
                         SKU: {m.product_sku}
                       </p>
                     </td>
@@ -190,22 +182,22 @@ export const Inventory: React.FC = () => {
                     </td>
 
                     <td
-                      className={`px-6 py-4 font-extrabold text-sm ${
-                        m.movement_type === 'IN' ? 'text-[#137333]' : 'text-[#C5221F]'
+                      className={`px-6 py-4 font-bold ${
+                        m.movement_type === 'IN' ? 'text-[var(--ln-success)]' : 'text-[var(--ln-danger)]'
                       }`}
                     >
                       {m.movement_type === 'IN' ? '+' : '-'}{m.quantity}
                     </td>
 
-                    <td className="px-6 py-4 max-w-xs truncate text-[#1C1B1F] font-medium">
+                    <td className="px-6 py-4 max-w-xs truncate text-[var(--ln-text-secondary)]">
                       {m.reason}
                     </td>
 
-                    <td className="px-6 py-4 font-bold text-[#1C1B1F]">
+                    <td className="px-6 py-4 font-medium text-[var(--ln-text-primary)]">
                       {m.created_by_name}
                     </td>
 
-                    <td className="px-6 py-4 text-[#49454F]">
+                    <td className="px-6 py-4 text-xs text-[var(--ln-text-secondary)]">
                       {new Date(m.created_at).toLocaleString()}
                     </td>
                   </tr>
@@ -214,8 +206,10 @@ export const Inventory: React.FC = () => {
             </tbody>
           </table>
         </div>
-
-        <Pagination pagination={pagination} onPageChange={(p) => fetchMovements(p)} />
+        
+        <div className="p-4 border-t border-[var(--ln-border)] bg-gray-50/30">
+          <Pagination pagination={pagination} onPageChange={(p) => fetchMovements(p)} />
+        </div>
       </div>
 
       {/* Manual Movement Modal */}
@@ -225,19 +219,19 @@ export const Inventory: React.FC = () => {
         title="Record Stock Movement"
       >
         {formError && (
-          <div className="p-3 rounded-2xl bg-[#FCE8E6] border border-[#EA4335]/30 text-[#C5221F] text-xs font-semibold">
+          <div className="p-3 rounded-lg bg-[var(--ln-danger-bg)] border border-[var(--ln-danger)]/30 text-[var(--ln-danger)] text-sm mb-4">
             {formError}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Select Product *</label>
+            <label className="block text-sm font-medium text-[var(--ln-text-primary)] mb-1">Select Product *</label>
             <select
               required
               value={formData.product_id}
               onChange={(e) => setFormData({ ...formData, product_id: e.target.value })}
-              className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
+              className="w-full px-3 py-2 ln-input text-sm"
             >
               {products.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -249,43 +243,43 @@ export const Inventory: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Movement Type *</label>
+              <label className="block text-sm font-medium text-[var(--ln-text-primary)] mb-1">Movement Type *</label>
               <select
                 value={formData.movement_type}
                 onChange={(e) => setFormData({ ...formData, movement_type: e.target.value as MovementType })}
-                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
+                className="w-full px-3 py-2 ln-input text-sm"
               >
-                <option value="IN">Stock IN (Receive Stock)</option>
-                <option value="OUT">Stock OUT (Issue Stock)</option>
+                <option value="IN">Stock IN (Receive)</option>
+                <option value="OUT">Stock OUT (Issue)</option>
               </select>
             </div>
 
             <div>
-              <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Quantity *</label>
+              <label className="block text-sm font-medium text-[var(--ln-text-primary)] mb-1">Quantity *</label>
               <input
                 type="number"
                 min="1"
                 required
                 value={formData.quantity}
                 onChange={(e) => setFormData({ ...formData, quantity: parseInt(e.target.value) || 1 })}
-                className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
+                className="w-full px-3 py-2 ln-input text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-semibold text-[#49454F] mb-1 uppercase tracking-wider">Reason / Reference *</label>
+            <label className="block text-sm font-medium text-[var(--ln-text-primary)] mb-1">Reason / Reference *</label>
             <input
               type="text"
               required
               value={formData.reason}
               onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
-              placeholder="e.g., Supplier PO #104, Stock Audit Adjustment..."
-              className="w-full px-4 py-3 rounded-t-xl rounded-b-none bg-[#E7E0EC] border-b-2 border-[#79747E] focus:border-[#6750A4] text-[#1C1B1F] focus:outline-none"
+              placeholder="e.g., Supplier PO #104, Stock Audit..."
+              className="w-full px-3 py-2 ln-input text-sm"
             />
           </div>
 
-          <div className="pt-4 flex justify-end space-x-3">
+          <div className="pt-4 flex justify-end space-x-3 mt-6 border-t border-[var(--ln-border)]">
             <Button type="button" variant="text" onClick={() => setIsModalOpen(false)}>
               Cancel
             </Button>

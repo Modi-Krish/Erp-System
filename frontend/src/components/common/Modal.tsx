@@ -41,24 +41,24 @@ export const Modal: React.FC<ModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1C1B1F]/60 backdrop-blur-sm animate-backdrop">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--ln-sidebar)]/40 backdrop-blur-sm animate-fadeIn">
       <div
-        className={`w-full ${maxWidthClasses[maxWidth]} bg-[#ECE6F0] border border-[#79747E]/20 rounded-[28px] md3-dialog flex flex-col max-h-[90vh] animate-popupSpring`}
+        className={`w-full ${maxWidthClasses[maxWidth]} bg-white rounded-2xl shadow-2xl flex flex-col max-h-[90vh] animate-slideInRight`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#79747E]/20 bg-[#F3EDF7] rounded-t-[28px]">
-          <h3 className="text-xl font-bold text-[#1C1B1F] tracking-tight">{title}</h3>
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[var(--ln-border)]">
+          <h3 className="text-lg font-bold text-[var(--ln-text-primary)]">{title}</h3>
           <button
             onClick={onClose}
-            className="p-2 rounded-full text-[#49454F] hover:bg-[#6750A4]/10 hover:text-[#1C1B1F] active:scale-95 transition-all"
+            className="p-2 rounded-lg text-[var(--ln-text-secondary)] hover:bg-gray-100 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto space-y-4 text-[#1C1B1F]">
+        <div className="p-6 overflow-y-auto text-[var(--ln-text-primary)]">
           {children}
         </div>
       </div>
